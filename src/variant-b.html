@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{page.lang}}" data-lang="{{page.lang}}" data-city="{{page.name}}" data-city-slug="{{page.slug}}" data-variant="b">
+<html lang="{{page.lang}}" data-lang="{{page.lang}}" data-city="{{page.name}}" data-city-slug="{{page.slug}}" data-variant="b"{{page.caseAttr}}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,13 +19,13 @@
 <script type="application/ld+json">{{page.jsonld}}</script>
 {{page.gtmHead}}
 </head>
-<body>
+<body id="top">
 {{page.gtmBody}}
 <a class="skip" href="#lead">{{skip}}</a>
 
 <header class="hdr">
   <div class="wrap hdr__in">
-    <a class="logo" href="{{page.hubHref}}" aria-label="Robert Hindin &amp; Associates"><img src="{{site.pathPrefix}}/assets/logo-white-420.png" srcset="{{site.pathPrefix}}/assets/logo-white-210.png 1x, {{site.pathPrefix}}/assets/logo-white-420.png 2x" alt="Robert Hindin &amp; Associates" width="210" height="34"></a>
+    <a class="logo" href="#top" aria-label="Robert Hindin &amp; Associates"><img src="{{site.pathPrefix}}/assets/logo-white-420.png" srcset="{{site.pathPrefix}}/assets/logo-white-210.png 1x, {{site.pathPrefix}}/assets/logo-white-420.png 2x" alt="Robert Hindin &amp; Associates" width="210" height="34"></a>
     <div class="hdr__right">
       <a class="btn btn--call hdr__callbtn" href="tel:{{site.phoneTel}}" data-track="phone_click"><span class="btn__ico" aria-hidden="true">&#9742;</span><span class="btn__lab">{{header_call_lab}}</span><span class="btn__num">{{site.phoneDisplay}}</span></a>
       <a class="hdr__formlink" href="#lead">{{header_cta}}</a>
@@ -42,11 +42,6 @@
       <p class="eyebrow">{{eyebrow}}</p>
       <h1>{{b_h1}}</h1>
       {{page.heroTagline}}
-      <p class="lead"><span class="kw">{{hero_kw}}</span> {{b_hero_sub}}</p>
-      <figure class="hero__photo">
-        <img src="{{site.pathPrefix}}/assets/img/hindin-team-640.webp" srcset="{{site.pathPrefix}}/assets/img/hindin-team-480.webp 480w, {{site.pathPrefix}}/assets/img/hindin-team-640.webp 640w, {{site.pathPrefix}}/assets/img/hindin-team.webp 1080w" sizes="(min-width: 760px) 330px, min(42vw, 220px)" alt="{{hero_img_alt}}" width="1080" height="1080" loading="eager" fetchpriority="high">
-        <figcaption>{{hero_photo_cap}}</figcaption>
-      </figure>
       <ul class="checks">
         <li>{{b_trust_1}}</li>
         <li>{{b_trust_2}}</li>
@@ -56,6 +51,11 @@
       </ul>
       <p class="ismael" {{page.ismaelHidden}}>{{page.ismaelImg}}<span>{{ismael}}</span></p>
       <div class="hero__cta">{{page.callBtn}}<a class="hero__formlink" href="#lead">{{sl_form_link}}</a></div>
+      <figure class="hero__photo">
+        <img src="{{site.pathPrefix}}/assets/img/hindin-team-640.webp" srcset="{{site.pathPrefix}}/assets/img/hindin-team-480.webp 480w, {{site.pathPrefix}}/assets/img/hindin-team-640.webp 640w, {{site.pathPrefix}}/assets/img/hindin-team.webp 1080w" sizes="(min-width: 760px) 330px, min(42vw, 220px)" alt="{{hero_img_alt}}" width="1080" height="1080" loading="eager" fetchpriority="high">
+        <figcaption>{{hero_photo_cap}}</figcaption>
+      </figure>
+      <p class="lead hero__sub"><span class="kw">{{hero_kw}}</span> {{b_hero_sub}}</p>
       {{page.sayBox}}
       <p class="cred"><strong>Kyle Hindin</strong> · {{hero_kyle_line}}</p>
     </div>
@@ -64,6 +64,8 @@
     </div>
   </div>
 </section>
+
+{{page.caseSection}}
 
 <section class="stats" aria-label="firm facts">
   <div class="wrap stats__in"><span>{{stat_1}}</span><span>{{stat_2}}</span><span>{{stat_3}}</span><span>{{stat_4}}</span></div>
@@ -131,6 +133,50 @@
       <div class="result__row result__row--win"><span>{{res_result_label}}</span><strong class="result__win">{{res_result}}</strong></div>
     </div>
     <p class="disc">{{res_disc}}</p>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>{{faq_h2}}</h2>
+    <dl class="faq__list">
+      <div class="faq__item"><dt>{{faq_1_q}}</dt><dd>{{faq_1_a}}</dd></div>
+      <div class="faq__item"><dt>{{faq_2_q}}</dt><dd>{{faq_2_a}}</dd></div>
+      <div class="faq__item"><dt>{{faq_3_q}}</dt><dd>{{faq_3_a}}</dd></div>
+      <div class="faq__item"><dt>{{faq_4_q}}</dt><dd>{{faq_4_a}}</dd></div>
+      <div class="faq__item faq__item--key" id="faq-5"><dt>{{faq_5_q}}</dt><dd>{{faq_5_a}}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <h2>{{steps_h2}}</h2>
+    <ol class="steps__list">
+      <li><h3>{{step_1_t}}</h3><p>{{step_1_b}}</p></li>
+      <li><h3>{{step_2_t}}</h3><p>{{step_2_b}}</p></li>
+      <li><h3>{{step_3_t}}</h3><p>{{step_3_b}}</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="ins">
+  <div class="wrap">
+    <h2>{{ins_h2}}</h2>
+    <p class="lead">{{ins_p1}}</p>
+    <ul class="plain">
+      <li>{{ins_l1}}</li>
+      <li>{{ins_l2}}</li>
+      <li>{{ins_l3}}</li>
+      <li>{{ins_l4}}</li>
+    </ul>
+    <p>{{ins_p3}}</p>
+    <div class="tactics">
+      <div class="tactic"><h3>{{tactic_1_t}}</h3><p>{{tactic_1_b}}</p></div>
+      <div class="tactic"><h3>{{tactic_2_t}}</h3><p>{{tactic_2_b}}</p></div>
+      <div class="tactic"><h3>{{tactic_3_t}}</h3><p>{{tactic_3_b}}</p></div>
+      <div class="tactic"><h3>{{tactic_4_t}}</h3><p>{{tactic_4_b}}</p></div>
+    </div>
   </div>
 </section>
 

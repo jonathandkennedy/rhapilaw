@@ -31,9 +31,9 @@
   "van-nuys": {
     "en": {
       "hot": "Van Nuys Boulevard at Sherman Way, Sepulveda Boulevard at Victory Boulevard, the 405 at Roscoe Boulevard, and the 405/101 interchange just south in Sherman Oaks.",
-      "report": "Crashes on Van Nuys streets are generally handled by the LAPD Valley Traffic Division, 7870 Nollan Place in Panorama City. LAPD collision reports can be ordered online through LexisNexis BuyCrash or by mail, and LAPD says they can take two months or more. Crashes on the freeway are handled by the California Highway Patrol; request that report from the CHP area office that responded (form CHP 190). Or let us request it for you.",
+      "report": "Crashes on Van Nuys streets are generally handled by the LAPD Valley Traffic Division, 7870 Nollan Place in Panorama City. LAPD collision reports can be ordered online through LexisNexis BuyCrash or by mail, and LAPD asks you to wait at least 45 days before requesting one. Crashes on the freeway are handled by the California Highway Patrol; request that report from the CHP area office that responded (form CHP 190). Or let us request it for you.",
       "er": "Valley Presbyterian Hospital in Van Nuys and Dignity Health Northridge Hospital Medical Center.",
-      "why": "An LAPD report can take two months, but the camera footage from Van Nuys Boulevard and Sepulveda is gone in days, so we request the video first and the report second.",
+      "why": "An LAPD report takes at least 45 days, but the camera footage from Van Nuys Boulevard and Sepulveda is gone in days, so we request the video first and the report second.",
       "extra": [
         "<strong>The courthouse:</strong> Van Nuys Courthouse West, at 14400 Erwin Street Mall, is the Valley’s civil courthouse. Most cases settle without a lawsuit. If yours has to be filed, we handle the filing and every appearance, wherever the court assigns it.",
         "<strong>Neighborhoods we serve:</strong> Van Nuys, Sherman Oaks, North Hollywood, Panorama City, Encino, Reseda, Lake Balboa and the rest of the San Fernando Valley."
@@ -41,9 +41,9 @@
     },
     "es": {
       "hot": "Van Nuys Boulevard con Sherman Way, Sepulveda Boulevard con Victory Boulevard, la 405 en Roscoe Boulevard, y el cruce de la 405/101 al sur, en Sherman Oaks.",
-      "report": "Los choques en las calles de Van Nuys normalmente los atiende la LAPD Valley Traffic Division, 7870 Nollan Place en Panorama City. Los reportes de choque del LAPD se pueden pedir en línea por LexisNexis BuyCrash o por correo, y el LAPD dice que pueden tardar dos meses o más. Los choques en la freeway los atiende la California Highway Patrol (CHP); ese reporte se pide a la oficina de área de la CHP que respondió (formulario CHP 190). O deje que nosotros lo pidamos por usted.",
+      "report": "Los choques en las calles de Van Nuys normalmente los atiende la LAPD Valley Traffic Division, 7870 Nollan Place en Panorama City. Los reportes de choque del LAPD se pueden pedir en línea por LexisNexis BuyCrash o por correo, y el LAPD pide esperar al menos 45 días antes de pedirlos. Los choques en la freeway los atiende la California Highway Patrol (CHP); ese reporte se pide a la oficina de área de la CHP que respondió (formulario CHP 190). O deje que nosotros lo pidamos por usted.",
       "er": "Valley Presbyterian Hospital en Van Nuys y Dignity Health Northridge Hospital Medical Center.",
-      "why": "Un reporte del LAPD puede tardar dos meses, pero el video de Van Nuys Boulevard y Sepulveda se borra en días, así que pedimos primero el video y después el reporte.",
+      "why": "Un reporte del LAPD tarda al menos 45 días, pero el video de Van Nuys Boulevard y Sepulveda se borra en días, así que pedimos primero el video y después el reporte.",
       "extra": [
         "<strong>La corte:</strong> Van Nuys Courthouse West, en 14400 Erwin Street Mall, es la corte civil del Valle. La mayoría de los casos se arreglan sin demanda. Si el suyo se tiene que presentar, nosotros hacemos el trámite y vamos a cada audiencia, donde la corte lo asigne.",
         "<strong>Vecindarios que atendemos:</strong> Van Nuys, Sherman Oaks, North Hollywood, Panorama City, Encino, Reseda, Lake Balboa y el resto del Valle de San Fernando."
@@ -204,18 +204,178 @@
       "why": "Las cámaras de tiendas y semáforos en Whittier y Washington Boulevard se borran en días, así que las cartas de conservación salen el día que usted llama."
     }
   },
+  "santa-clarita": {
+    "en": {
+      "hot": "the 5/14 interchange, Soledad Canyon Road at Bouquet Canyon Road (Bouquet Junction), McBean Parkway at Newhall Ranch Road, and Sierra Highway at Via Princessa.",
+      "report": "On Santa Clarita streets, deputies from the Los Angeles County Sheriff's Santa Clarita Valley Station, 26201 Golden Valley Road, take the collision report; the people involved can request a copy from the Sheriff's Records and Identification Bureau. Crashes on the 5 or the 14 are handled by the California Highway Patrol's Newhall Area office; request that report through the CHP Crash Portal or with form CHP 190. Or let us request it for you.",
+      "er": "Henry Mayo Newhall Hospital in Valencia.",
+      "why": "The CHP counts more than 350,000 vehicles a day through the 5/14 interchange, so a single crash there can pull in several drivers and several insurers, and every policy has to be identified before memories fade.",
+      "extra": [
+        "<strong>Neighborhoods we serve:</strong> Valencia, Newhall, Saugus, Canyon Country, Sand Canyon, Stevenson Ranch, Castaic and Val Verde."
+      ]
+    },
+    "es": {
+      "hot": "el cruce de las freeways 5 y 14, Soledad Canyon Road y Bouquet Canyon Road (Bouquet Junction), McBean Parkway y Newhall Ranch Road, y Sierra Highway y Via Princessa.",
+      "report": "En las calles de Santa Clarita, los agentes de la Santa Clarita Valley Station del Sheriff del condado de Los Angeles, en 26201 Golden Valley Road, toman el reporte del choque; las personas involucradas pueden pedir una copia al Records and Identification Bureau del Sheriff. Los choques en la freeway 5 o la 14 los atiende la oficina del área de Newhall de la California Highway Patrol (CHP); ese reporte se pide en el portal en línea de la CHP o con el formulario CHP 190. O deje que nosotros lo pidamos por usted.",
+      "er": "Henry Mayo Newhall Hospital, en Valencia.",
+      "why": "Según la CHP, más de 350,000 vehículos al día pasan por el cruce de la 5 y la 14, así que un solo choque ahí puede involucrar a varios conductores y varias aseguradoras, y hay que identificar cada póliza antes de que los recuerdos se borren.",
+      "extra": [
+        "<strong>Vecindarios que atendemos:</strong> Valencia, Newhall, Saugus, Canyon Country, Sand Canyon, Stevenson Ranch, Castaic y Val Verde."
+      ]
+    }
+  },
+  "beverly-hills": {
+    "en": {
+      "hot": "Wilshire Boulevard at Whittier Drive, Wilshire where it crosses North and South Santa Monica Boulevard, La Cienega Boulevard at Wilshire, and Beverly Drive at Carmelita Avenue.",
+      "report": "In Beverly Hills, the Beverly Hills Police Department, 464 N. Rexford Drive, takes the collision report; the department sells copies online through LexisNexis BuyCrash, linked from its Traffic Collision Reports page. Beverly Hills has no freeway inside its limits, so a crash on a nearby freeway is a California Highway Patrol case; request that report from the CHP area office that responded (online or with form CHP 190). Or let us request it for you.",
+      "er": "Cedars-Sinai Medical Center, just east of the city line on Beverly Boulevard.",
+      "why": "The City's own road safety plan found that Wilshire Boulevard had more collisions than any other Beverly Hills street from 2017 to 2022, and that most crashes here happen inside intersections, where signal timing, video and witnesses decide who had the right of way.",
+      "extra": [
+        "<strong>Neighborhoods we serve:</strong> Trousdale Estates, the Rodeo Drive area, and nearby Century City, West Hollywood, Beverly Grove, Beverlywood, Pico-Robertson and Holmby Hills."
+      ]
+    },
+    "es": {
+      "hot": "Wilshire Boulevard y Whittier Drive, Wilshire donde cruza North y South Santa Monica Boulevard, La Cienega Boulevard y Wilshire, y Beverly Drive y Carmelita Avenue.",
+      "report": "En Beverly Hills, el Beverly Hills Police Department, en 464 N. Rexford Drive, toma el reporte del choque; el departamento vende las copias en línea por medio de LexisNexis BuyCrash, con enlace desde su página de reportes de choques. Beverly Hills no tiene freeway dentro de sus límites, así que un choque en una freeway cercana le corresponde a la California Highway Patrol (CHP); ese reporte se pide a la oficina de área de la CHP que respondió (en línea o con el formulario CHP 190). O deje que nosotros lo pidamos por usted.",
+      "er": "Cedars-Sinai Medical Center, justo al este del límite de la ciudad, en Beverly Boulevard.",
+      "why": "El propio plan de seguridad vial de la ciudad encontró que Wilshire Boulevard tuvo más choques que cualquier otra calle de Beverly Hills entre 2017 y 2022, y que la mayoría ocurre dentro de las intersecciones, donde los semáforos, los videos y los testigos deciden quién tenía el derecho de paso.",
+      "extra": [
+        "<strong>Vecindarios que atendemos:</strong> Trousdale Estates, la zona de Rodeo Drive y, cerca, Century City, West Hollywood, Beverly Grove, Beverlywood, Pico-Robertson y Holmby Hills."
+      ]
+    }
+  },
+  "whittier": {
+    "en": {
+      "hot": "Whittier Boulevard at Norwalk Boulevard, at Colima Road and at Painter Avenue, plus Hadley Street at Pickering Avenue.",
+      "report": "On Whittier streets, the Whittier Police Department, 13200 Penn Street, takes the collision report and its Traffic Bureau completes the investigation; the people involved can request a copy from its Records Bureau. In unincorporated South, East and West Whittier, and on the 605, crashes are handled by the California Highway Patrol's Santa Fe Springs Area; request that report online or with form CHP 190. Or let us request it for you.",
+      "er": "PIH Health Whittier Hospital and Whittier Hospital Medical Center.",
+      "why": "Whittier borders unincorporated neighborhoods where the CHP, not Whittier police, takes the crash report, so a collision a few blocks from Whittier Boulevard can end up with a different agency, and finding the right report is the first job.",
+      "extra": [
+        "<strong>Neighborhoods we serve:</strong> Uptown Whittier, East Whittier, South Whittier, West Whittier, Hacienda Heights, Santa Fe Springs, La Habra Heights and Pico Rivera."
+      ]
+    },
+    "es": {
+      "hot": "Whittier Boulevard con Norwalk Boulevard, con Colima Road y con Painter Avenue, además de Hadley Street con Pickering Avenue.",
+      "report": "En las calles de Whittier, el Whittier Police Department, en 13200 Penn Street, toma el reporte del choque y su Traffic Bureau termina la investigación; las personas involucradas pueden pedir una copia a su Records Bureau. En las zonas no incorporadas de South, East y West Whittier, y en la freeway 605, los choques los atiende la oficina del área de Santa Fe Springs de la California Highway Patrol (CHP); ese reporte se pide en línea o con el formulario CHP 190. O deje que nosotros lo pidamos por usted.",
+      "er": "PIH Health Whittier Hospital y Whittier Hospital Medical Center.",
+      "why": "Whittier colinda con vecindarios no incorporados donde la CHP, y no la policía de Whittier, toma el reporte, así que un choque a pocas cuadras de Whittier Boulevard puede quedar en manos de otra agencia, y encontrar el reporte correcto es el primer paso.",
+      "extra": [
+        "<strong>Vecindarios que atendemos:</strong> Uptown Whittier, East Whittier, South Whittier, West Whittier, Hacienda Heights, Santa Fe Springs, La Habra Heights y Pico Rivera."
+      ]
+    }
+  },
+  "diamond-bar": {
+    "en": {
+      "hot": "the 57/60 confluence, Diamond Bar Boulevard at Grand Avenue, Golden Springs Drive at Grand Avenue, and Brea Canyon Road at Golden Springs Drive.",
+      "report": "On Diamond Bar streets, deputies from the Los Angeles County Sheriff's Walnut/Diamond Bar Station, 21695 E. Valley Boulevard in Walnut, take the collision report; the people involved can request a copy from the Sheriff's Records and Identification Bureau. Crashes on the 57 and the 60 are handled by the California Highway Patrol's Baldwin Park Area office; request that report through the CHP Crash Portal or with form CHP 190. Or let us request it for you.",
+      "er": "Diamond Bar has no hospital of its own; nearby emergency rooms include Pomona Valley Hospital Medical Center, a designated trauma center, and Emanate Health Queen of the Valley Hospital in West Covina.",
+      "why": "The CHP calls the 57/60 interchange one of the busiest in California, so many Diamond Bar crashes start with a CHP report rather than a Sheriff's report, and with more than one insurer.",
+      "extra": [
+        "<strong>Neighborhoods we serve:</strong> The Country Estates, Walnut, Rowland Heights, Pomona, Chino Hills, Chino and Brea."
+      ]
+    },
+    "es": {
+      "hot": "el cruce de las freeways 57 y 60, Diamond Bar Boulevard y Grand Avenue, Golden Springs Drive y Grand Avenue, y Brea Canyon Road y Golden Springs Drive.",
+      "report": "En las calles de Diamond Bar, los agentes de la Walnut/Diamond Bar Station del Sheriff del condado de Los Angeles, en 21695 E. Valley Boulevard, en Walnut, toman el reporte del choque; las personas involucradas pueden pedir una copia al Records and Identification Bureau del Sheriff. Los choques en las freeways 57 y 60 los atiende la oficina del área de Baldwin Park de la California Highway Patrol (CHP); ese reporte se pide en el portal en línea de la CHP o con el formulario CHP 190. O deje que nosotros lo pidamos por usted.",
+      "er": "Diamond Bar no tiene hospital propio; entre las salas de emergencia cercanas están Pomona Valley Hospital Medical Center, un centro de trauma designado, y Emanate Health Queen of the Valley Hospital, en West Covina.",
+      "why": "La CHP describe el cruce de la 57 y la 60 como uno de los más transitados de California, así que muchos choques en Diamond Bar empiezan con un reporte de la CHP, no del Sheriff, y con más de una aseguradora.",
+      "extra": [
+        "<strong>Vecindarios que atendemos:</strong> The Country Estates, Walnut, Rowland Heights, Pomona, Chino Hills, Chino y Brea."
+      ]
+    }
+  },
+  "santa-monica": {
+    "en": {
+      "hot": "Lincoln Boulevard at Ocean Park Boulevard and Olympic Boulevard at 14th Street (both city Vision Zero priority intersections), the Wilshire Boulevard and Pico Boulevard corridors, and Pacific Coast Highway, a Caltrans road the city's safety plan flags as a priority corridor.",
+      "report": "Crashes on Santa Monica streets are handled by the Santa Monica Police Department at the Public Safety Facility, 333 Olympic Drive. Copies are requested through the city's online Public Records Request Center or in person; the Records Unit will tell you the fee. Crashes on the 10 Freeway are handled by the California Highway Patrol, generally its West Los Angeles Area office; request that report from the CHP office that responded (form CHP 190). Or let us request it for you.",
+      "er": "UCLA Santa Monica Medical Center on 16th Street and Providence Saint John's Health Center on Santa Monica Boulevard.",
+      "why": "Santa Monica's own safety plan found that 65% of fatal and severe-injury crashes on city streets from 2015 to 2019 involved people walking, biking or riding scooters, so we collect nearby video and witness names early, before they disappear.",
+      "extra": [
+        "<strong>Neighborhoods we serve:</strong> Ocean Park, Sunset Park, the Pico Neighborhood, Mid-City, Wilshire Montana, North of Montana and Downtown Santa Monica, plus nearby Venice and Brentwood."
+      ]
+    },
+    "es": {
+      "hot": "Lincoln Boulevard con Ocean Park Boulevard y Olympic Boulevard con 14th Street (ambas intersecciones prioritarias de Vision Zero de la ciudad), los corredores de Wilshire Boulevard y Pico Boulevard, y Pacific Coast Highway, una vía de Caltrans que el plan de seguridad de la ciudad señala como corredor prioritario.",
+      "report": "Los choques en las calles de Santa Monica los atiende el Santa Monica Police Department, en el Public Safety Facility, 333 Olympic Drive. La copia se pide en línea en el Public Records Request Center de la ciudad o en persona; la Records Unit le indicará la tarifa. Los choques en la freeway 10 los atiende la California Highway Patrol, generalmente su oficina del área West Los Angeles; pida ese reporte a la oficina de la CHP que respondió (formulario CHP 190). O deje que nosotros lo pidamos por usted.",
+      "er": "UCLA Santa Monica Medical Center en 16th Street y Providence Saint John's Health Center en Santa Monica Boulevard.",
+      "why": "El propio plan de seguridad de Santa Monica encontró que el 65% de los choques con muertos o heridos graves en sus calles entre 2015 y 2019 involucró a peatones, ciclistas o usuarios de scooters, por eso reunimos pronto los videos cercanos y los nombres de testigos, antes de que desaparezcan.",
+      "extra": [
+        "<strong>Vecindarios que atendemos:</strong> Ocean Park, Sunset Park, Pico Neighborhood, Mid-City, Wilshire Montana, North of Montana y Downtown Santa Monica, además de Venice y Brentwood, muy cerca."
+      ]
+    }
+  },
+  "burbank": {
+    "en": {
+      "hot": "Glenoaks Boulevard between Cypress and Olive avenues, Victory Boulevard, Hollywood Way between Vanowen Street and Clark Avenue, and San Fernando Boulevard at the 5 Freeway ramps.",
+      "report": "Crashes on Burbank streets are handled by the Burbank Police Department, 200 North Third Street. Burbank collision reports can be bought online through LexisNexis eCrash, generally at least four days after the crash, or in person for a fee at the Records Bureau counter. Crashes on the 5 or the 134 are handled by the California Highway Patrol, generally its Altadena Area office; request that report from the CHP office that responded (form CHP 190). Or let us request it for you.",
+      "er": "Providence Saint Joseph Medical Center on Buena Vista Street in Burbank and Adventist Health Glendale.",
+      "why": "Burbank police do not keep traffic-camera video; the city's Traffic Engineering division does, so we send that request separately and right away instead of waiting for the police report.",
+      "extra": [
+        "<strong>Neighborhoods we serve:</strong> Downtown Burbank, Magnolia Park, the Media District, the Rancho Equestrian District and the Burbank Hills, plus nearby Toluca Lake, North Hollywood, Sun Valley and Glendale."
+      ]
+    },
+    "es": {
+      "hot": "Glenoaks Boulevard entre Cypress Avenue y Olive Avenue, Victory Boulevard, Hollywood Way entre Vanowen Street y Clark Avenue, y San Fernando Boulevard en las rampas de la freeway 5.",
+      "report": "Los choques en las calles de Burbank los atiende el Burbank Police Department, 200 North Third Street. Los reportes de choque de Burbank se pueden comprar en línea por LexisNexis eCrash, generalmente al menos cuatro días después del choque, o en persona, con un costo, en el mostrador del Records Bureau. Los choques en la freeway 5 o la 134 los atiende la California Highway Patrol, generalmente su oficina del área Altadena; pida ese reporte a la oficina de la CHP que respondió (formulario CHP 190). O deje que nosotros lo pidamos por usted.",
+      "er": "Providence Saint Joseph Medical Center en Buena Vista Street, en Burbank, y Adventist Health Glendale.",
+      "why": "La policía de Burbank no guarda el video de las cámaras de tránsito; lo guarda la división de Traffic Engineering de la ciudad, así que enviamos esa solicitud por separado y de inmediato, sin esperar el reporte policial.",
+      "extra": [
+        "<strong>Vecindarios que atendemos:</strong> Downtown Burbank, Magnolia Park, el Media District, el Rancho Equestrian District y Burbank Hills, además de Toluca Lake, North Hollywood, Sun Valley y Glendale, muy cerca."
+      ]
+    }
+  },
+  "encino": {
+    "en": {
+      "hot": "Ventura Boulevard at Balboa Boulevard, Ventura at White Oak Avenue, Ventura at Encino Avenue, and the 101 Freeway through Encino.",
+      "report": "Crashes on Encino streets are investigated by the LAPD Valley Traffic Division, 7870 Nollan Place in Panorama City; Encino itself is patrolled by LAPD's West Valley Area station in Reseda. LAPD collision reports can be ordered online through LexisNexis BuyCrash or by mail, and LAPD asks you to wait at least 45 days before requesting one. Crashes on the 101 or the 405 are handled by the California Highway Patrol, generally its West Valley Area office in Woodland Hills; request that report from the CHP office that responded (form CHP 190). Or let us request it for you.",
+      "er": "Encino Hospital Medical Center on Ventura Boulevard and Providence Cedars-Sinai Tarzana Medical Center.",
+      "why": "In LAPD collision data from 2021 to early 2025, most of Encino's busiest crash intersections sit on one street, Ventura Boulevard, so when a crash happens there we ask the businesses along it for their camera footage right away.",
+      "extra": [
+        "<strong>Neighborhoods we serve:</strong> Encino, Tarzana, Sherman Oaks, Lake Balboa, Reseda, Van Nuys, Woodland Hills and the rest of the San Fernando Valley."
+      ]
+    },
+    "es": {
+      "hot": "Ventura Boulevard con Balboa Boulevard, Ventura con White Oak Avenue, Ventura con Encino Avenue y la freeway 101 a su paso por Encino.",
+      "report": "Los choques en las calles de Encino los investiga la LAPD Valley Traffic Division, 7870 Nollan Place, en Panorama City; Encino lo patrulla la estación West Valley Area de LAPD, en Reseda. Los reportes de choque de LAPD se pueden pedir en línea por LexisNexis BuyCrash o por correo, y LAPD pide esperar al menos 45 días antes de pedirlos. Los choques en la freeway 101 o el 405 los atiende la California Highway Patrol, generalmente su oficina del área West Valley, en Woodland Hills; pida ese reporte a la oficina de la CHP que respondió (formulario CHP 190). O deje que nosotros lo pidamos por usted.",
+      "er": "Encino Hospital Medical Center en Ventura Boulevard y Providence Cedars-Sinai Tarzana Medical Center.",
+      "why": "En los datos de choques de LAPD de 2021 a principios de 2025, la mayoría de las intersecciones con más choques en Encino están en una sola calle, Ventura Boulevard, así que cuando ocurre un choque ahí, pedimos de inmediato el video de las cámaras de los negocios cercanos.",
+      "extra": [
+        "<strong>Vecindarios que atendemos:</strong> Encino, Tarzana, Sherman Oaks, Lake Balboa, Reseda, Van Nuys, Woodland Hills y el resto del San Fernando Valley."
+      ]
+    }
+  },
+  "sherman-oaks": {
+    "en": {
+      "hot": "Ventura Boulevard at Sepulveda Boulevard, Ventura at Kester Avenue, Van Nuys Boulevard at Riverside Drive, and Woodman Avenue at Magnolia Boulevard.",
+      "report": "Sherman Oaks is split between LAPD's Van Nuys and West Valley patrol areas, but crashes on its streets are investigated by the LAPD Valley Traffic Division, 7870 Nollan Place in Panorama City. LAPD collision reports can be ordered online through LexisNexis BuyCrash or by mail, and LAPD asks you to wait at least 45 days before requesting one. Crashes on the 101 or the 405 are handled by the California Highway Patrol, generally its West Valley Area office in Woodland Hills; request that report from the CHP office that responded (form CHP 190). Or let us request it for you.",
+      "er": "Sherman Oaks Hospital on Van Nuys Boulevard and Encino Hospital Medical Center on Ventura Boulevard.",
+      "why": "The 101 and 405 meet in Sherman Oaks, and drivers coming off both freeways feed straight onto Ventura, Sepulveda and Van Nuys boulevards, which is where LAPD's crash data puts the neighborhood's busiest corners.",
+      "extra": [
+        "<strong>Neighborhoods we serve:</strong> Sherman Oaks, Studio City, Encino, Van Nuys, Valley Glen, Valley Village, North Hollywood and the rest of the San Fernando Valley."
+      ]
+    },
+    "es": {
+      "hot": "Ventura Boulevard con Sepulveda Boulevard, Ventura con Kester Avenue, Van Nuys Boulevard con Riverside Drive y Woodman Avenue con Magnolia Boulevard.",
+      "report": "Sherman Oaks está dividido entre las áreas de patrullaje Van Nuys y West Valley de LAPD, pero los choques en sus calles los investiga la LAPD Valley Traffic Division, 7870 Nollan Place, en Panorama City. Los reportes de choque de LAPD se pueden pedir en línea por LexisNexis BuyCrash o por correo, y LAPD pide esperar al menos 45 días antes de pedirlos. Los choques en la freeway 101 o el 405 los atiende la California Highway Patrol, generalmente su oficina del área West Valley, en Woodland Hills; pida ese reporte a la oficina de la CHP que respondió (formulario CHP 190). O deje que nosotros lo pidamos por usted.",
+      "er": "Sherman Oaks Hospital en Van Nuys Boulevard y Encino Hospital Medical Center en Ventura Boulevard.",
+      "why": "La 101 y la 405 se cruzan en Sherman Oaks, y los conductores que salen de ambas freeways llegan directo a Ventura, Sepulveda y Van Nuys Boulevard, que es donde los datos de choques de LAPD ubican las esquinas con más choques del vecindario.",
+      "extra": [
+        "<strong>Vecindarios que atendemos:</strong> Sherman Oaks, Studio City, Encino, Van Nuys, Valley Glen, Valley Village, North Hollywood y el resto del San Fernando Valley."
+      ]
+    }
+  },
   "los-angeles": {
     "en": {
       "hot": "the 405/10 interchange, the 101 through Hollywood, Olympic Boulevard at Sawtelle Boulevard, and Sunset Boulevard at Vermont Avenue.",
-      "report": "On city streets, the LAPD traffic division for that area takes the collision report. LAPD collision reports can be ordered online through LexisNexis BuyCrash or by mail, and LAPD says they can take two months or more. Crashes on the freeway are handled by the California Highway Patrol; request that report from the CHP area office that responded (form CHP 190). Or let us request it for you.",
+      "report": "On city streets, the LAPD traffic division for that area takes the collision report. LAPD collision reports can be ordered online through LexisNexis BuyCrash or by mail, and LAPD asks you to wait at least 45 days before requesting one. Crashes on the freeway are handled by the California Highway Patrol; request that report from the CHP area office that responded (form CHP 190). Or let us request it for you.",
       "er": "Ronald Reagan UCLA Medical Center, Cedars-Sinai Medical Center and LAC+USC Medical Center.",
-      "why": "An LAPD report can take two months, but the cameras that caught your crash overwrite in days, so the video gets requested first."
+      "why": "An LAPD report takes at least 45 days, but the cameras that caught your crash overwrite in days, so the video gets requested first."
     },
     "es": {
       "hot": "el cruce de la 405/10, la 101 por Hollywood, Olympic Boulevard con Sawtelle Boulevard, y Sunset Boulevard con Vermont Avenue.",
-      "report": "En las calles de la ciudad, el reporte lo hace la división de tránsito del LAPD de esa zona. Los reportes de choque del LAPD se pueden pedir en línea por LexisNexis BuyCrash o por correo, y el LAPD dice que pueden tardar dos meses o más. Los choques en la freeway los atiende la California Highway Patrol (CHP); ese reporte se pide a la oficina de área de la CHP que respondió (formulario CHP 190). O deje que nosotros lo pidamos por usted.",
+      "report": "En las calles de la ciudad, el reporte lo hace la división de tránsito del LAPD de esa zona. Los reportes de choque del LAPD se pueden pedir en línea por LexisNexis BuyCrash o por correo, y el LAPD pide esperar al menos 45 días antes de pedirlos. Los choques en la freeway los atiende la California Highway Patrol (CHP); ese reporte se pide a la oficina de área de la CHP que respondió (formulario CHP 190). O deje que nosotros lo pidamos por usted.",
       "er": "Ronald Reagan UCLA Medical Center, Cedars-Sinai Medical Center y LAC+USC Medical Center.",
-      "why": "Un reporte del LAPD puede tardar dos meses, pero las cámaras que grabaron su choque se borran en días, así que pedimos primero el video."
+      "why": "Un reporte del LAPD tarda al menos 45 días, pero las cámaras que grabaron su choque se borran en días, así que pedimos primero el video."
     }
   }
 }

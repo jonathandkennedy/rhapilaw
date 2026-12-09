@@ -140,6 +140,86 @@
     "local_es": "Whittier Boulevard se junta con la 605 en una entrada muy transitada, y las cámaras ahí se borran en días."
   },
   {
+    "slug": "santa-clarita",
+    "name": "Santa Clarita",
+    "defaultLang": "en",
+    "spanishAds": false,
+    "serve_en": "Serving Santa Clarita, Valencia, Newhall, Saugus and Canyon Country, and the 5 / 14.",
+    "local_en": "More than 350,000 vehicles a day go through the 5/14 interchange. A crash there usually means more than one insurer.",
+    "serve_es": "Sirviendo Santa Clarita, Valencia, Newhall, Saugus y Canyon Country, y la 5 / 14.",
+    "local_es": "Más de 350,000 vehículos al día pasan por el cruce de la 5 y la 14. Un choque ahí casi siempre significa más de una aseguradora."
+  },
+  {
+    "slug": "beverly-hills",
+    "name": "Beverly Hills",
+    "defaultLang": "en",
+    "spanishAds": false,
+    "serve_en": "Serving Beverly Hills and the Wilshire / Santa Monica Blvd corridor.",
+    "local_en": "Wilshire Boulevard sees more crashes than any other Beverly Hills street, and the corner cameras overwrite in days.",
+    "serve_es": "Sirviendo Beverly Hills y el corredor de Wilshire / Santa Monica Blvd.",
+    "local_es": "Wilshire Boulevard tiene más choques que cualquier otra calle de Beverly Hills, y las cámaras de las esquinas se borran en días."
+  },
+  {
+    "slug": "whittier",
+    "name": "Whittier",
+    "defaultLang": "en",
+    "spanishAds": true,
+    "serve_en": "Serving Whittier and the Whittier Blvd / 605 corridor.",
+    "local_en": "Whittier police or the CHP? A few blocks decide who took your report. We find it and get the video first.",
+    "serve_es": "Sirviendo Whittier y el corredor de Whittier Blvd / 605.",
+    "local_es": "¿La policía de Whittier o la CHP? Unas cuadras deciden quién hizo su reporte. Nosotros lo encontramos y pedimos el video primero."
+  },
+  {
+    "slug": "diamond-bar",
+    "name": "Diamond Bar",
+    "defaultLang": "en",
+    "spanishAds": false,
+    "serve_en": "Serving Diamond Bar and the 57 / 60 interchange.",
+    "local_en": "The CHP calls the 57/60 one of the busiest interchanges in California. A crash there means a CHP report and more than one insurer.",
+    "serve_es": "Sirviendo Diamond Bar y el cruce de la 57 / 60.",
+    "local_es": "La CHP dice que el cruce de la 57 y la 60 es de los más transitados de California. Un choque ahí significa un reporte de la CHP y más de una aseguradora."
+  },
+  {
+    "slug": "santa-monica",
+    "name": "Santa Monica",
+    "defaultLang": "en",
+    "spanishAds": false,
+    "serve_en": "Serving Santa Monica, from Ocean Park to North of Montana, and the 10 / PCH.",
+    "local_en": "Most serious crashes on Santa Monica streets involve someone walking, biking or on a scooter. We get the nearby video before it is gone.",
+    "serve_es": "Sirviendo Santa Monica, de Ocean Park a North of Montana, y la 10 / PCH.",
+    "local_es": "La mayoría de los choques graves en las calles de Santa Monica involucran a alguien a pie, en bicicleta o en scooter. Pedimos el video cercano antes de que se borre."
+  },
+  {
+    "slug": "burbank",
+    "name": "Burbank",
+    "defaultLang": "en",
+    "spanishAds": false,
+    "serve_en": "Serving Burbank and the 5 / 134 corridor.",
+    "local_en": "In Burbank the traffic-camera video sits with the city, not the police. We ask for it the day you call.",
+    "serve_es": "Sirviendo Burbank y el corredor de la 5 / 134.",
+    "local_es": "En Burbank el video de las cámaras de tránsito lo guarda la ciudad, no la policía. Lo pedimos el día que usted llama."
+  },
+  {
+    "slug": "encino",
+    "name": "Encino",
+    "defaultLang": "en",
+    "spanishAds": false,
+    "serve_en": "Serving Encino, Ventura Blvd and the 101 / 405.",
+    "local_en": "Most of Encino's worst corners are on Ventura Boulevard, and the storefront cameras there overwrite in days.",
+    "serve_es": "Sirviendo Encino, Ventura Blvd y la 101 / 405.",
+    "local_es": "Casi todas las esquinas más peligrosas de Encino están en Ventura Boulevard, y las cámaras de los negocios se borran en días."
+  },
+  {
+    "slug": "sherman-oaks",
+    "name": "Sherman Oaks",
+    "defaultLang": "en",
+    "spanishAds": false,
+    "serve_en": "Serving Sherman Oaks and the 101 / 405 interchange.",
+    "local_en": "The 101 and the 405 meet in Sherman Oaks and empty onto Ventura and Sepulveda. A crash there starts with the video, not the report.",
+    "serve_es": "Sirviendo Sherman Oaks y el cruce de la 101 / 405.",
+    "local_es": "La 101 y la 405 se cruzan en Sherman Oaks y desembocan en Ventura y Sepulveda. Un choque ahí empieza con el video, no con el reporte."
+  },
+  {
     "slug": "los-angeles",
     "name": "Los Angeles",
     "defaultLang": "en",

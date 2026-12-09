@@ -24,13 +24,13 @@ const REVIEWS = JSON.parse(fs.readFileSync(path.join(SRC, "reviews.json"), "utf8
 const BOVR = JSON.parse(fs.readFileSync(path.join(SRC, "strings/b.overrides.json"), "utf8"));
 const SITELINKS = JSON.parse(fs.readFileSync(path.join(SRC, "sitelinks.json"), "utf8"));
 const LOCALPROOF = JSON.parse(fs.readFileSync(path.join(SRC, "localproof.json"), "utf8"));
+const CASES = JSON.parse(fs.readFileSync(path.join(SRC, "cases.json"), "utf8")).cases;
 const BSTR = {
   en: JSON.parse(fs.readFileSync(path.join(SRC, "strings/b.en.json"), "utf8")),
   es: JSON.parse(fs.readFileSync(path.join(SRC, "strings/b.es.json"), "utf8")),
 };
 delete KW._note;
 const T = {
-  lander: fs.readFileSync(path.join(SRC, "template.html"), "utf8"),
   thanks: fs.readFileSync(path.join(SRC, "thankyou.html"), "utf8"),
   hub: fs.readFileSync(path.join(SRC, "hub.html"), "utf8"),
   legal: fs.readFileSync(path.join(SRC, "legal.html"), "utf8"),
@@ -47,7 +47,8 @@ function esc(v) { return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").
 function jsonForScript(o) { return JSON.stringify(o).replace(/<\//g, "<\\/").replace(/<!--/g, "<\\!--"); }
 function absUrl(p) { return site.baseUrl.replace(/\/$/, "") + prefix + p; }
 function langPath(lang, p) { return (lang === "es" ? "/es" : "") + p; }
-function cityPath(city) { return `/${city.slug}/`; }
+/** Every city lander lives at /attorneys/<slug>/. The old /<slug>/ URLs (set A) 301 there (vercel.json). */
+function cityPath(city) { return `/attorneys/${city.slug}/`; }
 /** "$500 million" / "$500 millones": the figure is per language so Spanish copy never says "million". */
 function totalRecovered(lang) { const t = site.totalRecovered; return t && typeof t === "object" ? t[lang] : (t || ""); }
 /** Site-wide tokens. The review count lives once in site.json so it can be bumped without a find-and-replace. */
@@ -65,8 +66,9 @@ function stringsFor(lang, city) {
   return out;
 }
 
-/** Variant B strings: strings/<lang>.json with strings/b.<lang>.json merged over the top. */
-function stringsForB(lang, city) {
+/** Variant B strings: strings/<lang>.json with strings/b.<lang>.json merged over the top,
+ *  then the city's overrides, then (case-type pages) the case entry's own strings. */
+function stringsForB(lang, city, kase) {
   const base = stringsFor(lang, city), b = BSTR[lang];
   for (const k of Object.keys(b)) {
     if (k[0] === "_" || typeof b[k] !== "string") continue;
@@ -74,6 +76,7 @@ function stringsForB(lang, city) {
   }
   const o = (BOVR[city.slug] || {})[lang] || {};
   for (const k of Object.keys(o)) if (typeof o[k] === "string") base[k] = cityTokens(o[k], lang, city);
+  if (kase) for (const [k, v] of Object.entries(kase[lang])) if (typeof v === "string") base[k] = cityTokens(v, lang, city);
   if (base.b_hero_tagline == null) base.b_hero_tagline = "";
   return base;
 }
@@ -164,7 +167,7 @@ function formCard(s, page, id) {
           <input type="hidden" name="lang" value="${page.lang}">
           <input type="hidden" name="city" value="${page.name || ""}">
           <input type="hidden" name="city_slug" value="${page.slug || ""}">
-          <input type="hidden" name="practice" value="car">
+          <input type="hidden" name="practice" value="car">${page.caseType ? `\n          <input type="hidden" name="case_type" value="${page.caseType}">` : ""}
           <input type="hidden" name="variant" value="${page.variant || "a"}">
           <input type="hidden" name="page" value="${page.canonical}">
           <input type="hidden" name="source" value="">
@@ -242,9 +245,8 @@ function alternates(p, xDefaultLang) {
 /** Shared footer: contact, legal links, language alternate, city cross-links. */
 function footer(lang, s, p) {
   const other = lang === "es" ? "en" : "es";
-  // Footer city links stay inside the set the visitor is on: /attorneys/ pages link to /attorneys/ pages.
-  const base = p.startsWith("/attorneys/") ? "/attorneys" : "";
-  const cityLinks = cities.map(c => `<a href="${prefix}${langPath(lang, base + cityPath(c))}">${esc(c.name)}</a>`).join(" · ");
+  // No link back to the hub (/): it is the PPC team's URL picker, not a page for visitors.
+  const cityLinks = cities.map(c => `<a href="${prefix}${langPath(lang, cityPath(c))}">${esc(c.name)}</a>`).join(" · ");
   const ext = u => u ? u + (u.includes("?") ? "&" : "?") + "utm_source=lander&utm_medium=footer" : "";
   return `<footer class="ftr">
   <div class="wrap">
@@ -260,7 +262,6 @@ function footer(lang, s, p) {
         <ul class="ftr__links">
           <li><a href="${prefix}${langPath(lang, "/privacy/")}">${s.footer_privacy}</a></li>
           <li><a href="${prefix}${langPath(lang, "/terms/")}">${s.footer_terms}</a></li>
-          <li><a href="${prefix}${langPath(lang, "/")}">${s.footer_hub}</a></li>
           <li><a href="${prefix}${langPath(other, p)}" hreflang="${other}" lang="${other}">${s.footer_alt_lang}</a></li>
           ${site.corporateUrl ? `<li><a href="${ext(site.corporateUrl)}" target="_blank" rel="noopener" data-track="corporate_click">${s.footer_site}</a></li>` : ""}
           ${site.googleReviewsUrl ? `<li><a href="${site.googleReviewsUrl}" target="_blank" rel="noopener" data-track="reviews_click">${s.footer_reviews}</a></li>` : ""}
@@ -294,7 +295,6 @@ function baseCtx(lang, city, p, xDefaultLang, resolver) {
     kwJson: jsonForScript(Object.fromEntries(Object.entries(KW).map(([k, v]) => [k, v[lang]]))),
     thankYouUrl: prefix + langPath(lang, site.thankYouPath),
     formAction: site.formEndpoint || (prefix + langPath(lang, site.thankYouPath)),
-    hubHref: prefix + langPath(lang, "/"),
     privacyHref: prefix + langPath(lang, "/privacy/"),
     termsHref: prefix + langPath(lang, "/terms/"),
     gtmHead: g.head, gtmBody: g.body,
@@ -331,25 +331,6 @@ function jsonld(city, s, page) {
 // ---------- pages ----------
 const built = []; // { path, url, lang, kind, alt: {en, es} }
 
-function buildCity(city, lang) {
-  const p = cityPath(city);
-  const { s, page, ctx } = baseCtx(lang, city, p, city.defaultLang);
-  page.name = city.name;
-  page.slug = city.slug;
-  page.jsonld = jsonld(city, s, page);
-  page.ismaelHidden = s.ismael ? "" : "hidden";
-  page.capHidden = s.rev_1_cap ? "" : "hidden";
-  page.callBand = callBand(s, "red");
-  page.callBtn = callBtn(s, "btn--big");
-  page.formCard = formCard(s, page, "lead");
-  page.rentalSection = rentalSection(s);
-  page.localProof = localProof(city, lang, s);
-  page.sayBox = sayBox(s);
-  page.ismaelImg = ismaelImg(lang);
-  write(langPath(lang, p), render(T.lander, ctx));
-  built.push({ path: page.path, url: page.canonical, lang, kind: "city", city: city.name, alt: alternates(p, city.defaultLang) });
-}
-
 function buildThankYou(lang) {
   const la = cities.find(c => c.isDefault) || cities[cities.length - 1];
   const p = site.thankYouPath;
@@ -385,13 +366,14 @@ function buildHub(lang) {
     const es = `<a href="${prefix}${langPath("es", logical)}" hreflang="es" lang="es">${esc(s.hub_es)}</a>`;
     return esFirst ? es + en : en + es;
   };
-  page.cityCards = cities.map(c => card(prefix + langPath(lang, cityPath(c)), c.isDefault ? esc(s.hub_default) : esc(c.name), esc(c["serve_" + lang]),
+  page.variantBCards = cities.map(c => card(prefix + langPath(lang, cityPath(c)), c.isDefault ? esc(s.hub_default) : esc(c.name), esc(c["serve_" + lang]),
     (c.isDefault ? " city-card--default" : "") + (c.defaultLang === "es" ? " city-card--es" : ""), ...[pair(cityPath(c), c.defaultLang === "es"), ""])).join("\n");
-  page.variantBCards = cities.map(c => card(prefix + langPath(lang, `/attorneys/${c.slug}/`), c.isDefault ? esc(s.hub_default) : esc(c.name), esc(c["serve_" + lang]),
-    (c.isDefault ? " city-card--default" : "") + (c.defaultLang === "es" ? " city-card--es" : ""), ...[pair(`/attorneys/${c.slug}/`, c.defaultLang === "es"), ""])).join("\n");
+  page.caseCards = CASES.map(k => card(prefix + langPath(lang, `/attorneys/${k.slug}/`), k[lang].b_h1, esc(k[lang].b_hero_tagline), " city-card--case", ...[pair(`/attorneys/${k.slug}/`, false), ""])).join("\n");
+  // The hub is the PPC team's URL picker: kept out of search and out of the sitemap, and no lander links to it.
+  page.robots = "noindex, nofollow";
   page.sitelinkCards = SITELINKS.map(e => card(prefix + langPath(lang, `/${e.slug}/`), esc(slMeta(e, lang).h1), esc(slMeta(e, lang).desc), " city-card--sitelink", ...[pair(`/${e.slug}/`, false), ""])).join("\n");
   write(langPath(lang, "/"), render(T.hub, ctx));
-  built.push({ path: page.path, url: page.canonical, lang, kind: "hub", alt: alternates("/", "en") });
+  built.push({ path: page.path, url: page.canonical, lang, kind: "hub", noindex: true, alt: alternates("/", "en") });
 }
 
 function buildLegal(kind, lang) {
@@ -406,17 +388,26 @@ function buildLegal(kind, lang) {
   built.push({ path: page.path, url: page.canonical, lang, kind, alt: alternates(p, "en") });
 }
 
-function buildVariantB(city, lang) {
-  const p = `/attorneys/${city.slug}/`;
-  const { page, ctx } = baseCtx(lang, city, p, city.defaultLang, stringsForB);
+/** A set B lander: one per city, plus the case-type pages (kase), which use Los Angeles as their city. */
+function buildVariantB(city, lang, kase) {
+  const p = kase ? `/attorneys/${kase.slug}/` : cityPath(city);
+  const { page, ctx } = baseCtx(lang, city, p, city.defaultLang, (l, c) => stringsForB(l, c, kase));
   const s = ctx;
+  page.caseType = kase ? kase.case_type : "";
+  page.caseAttr = kase ? ` data-case-type="${kase.case_type}"` : "";
+  page.caseSection = kase ? `<section class="b-extra b-caseintro">
+  <div class="wrap">
+    <h2>${kase[lang].h2}</h2>
+    ${kase[lang].p.map((x, i) => `<p${i === 0 ? ' class="lead"' : ""}>${x}</p>`).join("\n    ")}
+  </div>
+</section>` : "";
   page.name = city.name;
   page.slug = city.slug;
   page.variant = "b";
   page.jsonld = jsonld(city, s, page);
   page.ismaelHidden = s.ismael ? "" : "hidden";
   page.thankYouUrl = prefix + langPath(lang, "/attorneys/thank-you/");
-  const ovr = (BOVR[city.slug] || {})[lang] || {};
+  const ovr = kase ? {} : (BOVR[city.slug] || {})[lang] || {};
   page.trustMore = (ovr.b_trust_more || []).map(x => `<li>${x}</li>`).join("");
   page.heroTagline = s.b_hero_tagline ? `<p class="hero__tagline">${s.b_hero_tagline}</p>` : "";
   page.extraSections = (ovr.b_sections || []).map((sec, i) => `<section class="b-extra${i % 2 ? " b-extra--alt" : ""}">
@@ -436,7 +427,7 @@ function buildVariantB(city, lang) {
   page.ismaelImg = ismaelImg(lang);
   page.callBtn = callBtn(s, "btn--big");
   write(langPath(lang, p), render(T.variantB, ctx));
-  built.push({ path: page.path, url: page.canonical, lang, kind: "variant-b", city: city.name, alt: alternates(p, city.defaultLang) });
+  built.push({ path: page.path, url: page.canonical, lang, kind: kase ? "case" : "variant-b", city: kase ? kase.slug : city.name, alt: alternates(p, city.defaultLang) });
 }
 
 function buildSitelink(entry, lang) {
@@ -516,8 +507,8 @@ function main() {
   fs.mkdirSync(OUT, { recursive: true });
   for (const lang of LANGS) {
     buildHub(lang);
-    for (const c of cities) buildCity(c, lang);
     for (const c of cities) buildVariantB(c, lang);
+    for (const k of CASES) buildVariantB(cities.find(c => c.isDefault), lang, k);
     for (const e of SITELINKS) buildSitelink(e, lang);
     buildThankYouB(lang);
     buildThankYou(lang);
@@ -529,10 +520,10 @@ function main() {
   for (const f of fs.readdirSync(path.join(SRC, "root"))) fs.copyFileSync(path.join(SRC, "root", f), path.join(OUT, f));
   fingerprintAssets();
   fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\n${site.index ? "Allow" : "Disallow"}: /\nDisallow: ${prefix}${site.thankYouPath}\nDisallow: ${prefix}/es${site.thankYouPath}\nSitemap: ${absUrl("/sitemap.xml")}\n`);
-  const sm = built.map(b => `  <url>\n    <loc>${b.url}</loc>\n    <xhtml:link rel="alternate" hreflang="en" href="${b.alt.en}"/>\n    <xhtml:link rel="alternate" hreflang="es" href="${b.alt.es}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${b.alt.xd}"/>\n  </url>`).join("\n");
+  const sm = built.filter(b => !b.noindex).map(b => `  <url>\n    <loc>${b.url}</loc>\n    <xhtml:link rel="alternate" hreflang="en" href="${b.alt.en}"/>\n    <xhtml:link rel="alternate" hreflang="es" href="${b.alt.es}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${b.alt.xd}"/>\n  </url>`).join("\n");
   fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sm}\n</urlset>\n`);
   fs.writeFileSync(path.join(OUT, "pages.json"), JSON.stringify(built.map(b => ({ path: b.path, url: b.url, lang: b.lang, kind: b.kind, city: b.city })), null, 2));
   for (const b of built) console.log(`${b.lang.toUpperCase()}  ${b.path.padEnd(22)} ${b.city || b.kind}`);
-  console.log(`\nBuilt ${built.length} indexable pages + 4 thank-you -> ${path.relative(ROOT, OUT) || "."}/`);
+  console.log(`\nBuilt ${built.filter(b => !b.noindex).length} indexable pages + hub + 4 thank-you -> ${path.relative(ROOT, OUT) || "."}/`);
 }
 main();

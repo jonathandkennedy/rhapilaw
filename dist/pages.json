@@ -6,111 +6,6 @@
     "kind": "hub"
   },
   {
-    "path": "/compton/",
-    "url": "https://results.rhapilaw.com/compton/",
-    "lang": "en",
-    "kind": "city",
-    "city": "Compton"
-  },
-  {
-    "path": "/huntington-park/",
-    "url": "https://results.rhapilaw.com/huntington-park/",
-    "lang": "en",
-    "kind": "city",
-    "city": "Huntington Park"
-  },
-  {
-    "path": "/van-nuys/",
-    "url": "https://results.rhapilaw.com/van-nuys/",
-    "lang": "en",
-    "kind": "city",
-    "city": "Van Nuys"
-  },
-  {
-    "path": "/pomona/",
-    "url": "https://results.rhapilaw.com/pomona/",
-    "lang": "en",
-    "kind": "city",
-    "city": "Pomona"
-  },
-  {
-    "path": "/palmdale/",
-    "url": "https://results.rhapilaw.com/palmdale/",
-    "lang": "en",
-    "kind": "city",
-    "city": "Palmdale"
-  },
-  {
-    "path": "/hawthorne/",
-    "url": "https://results.rhapilaw.com/hawthorne/",
-    "lang": "en",
-    "kind": "city",
-    "city": "Hawthorne"
-  },
-  {
-    "path": "/downey/",
-    "url": "https://results.rhapilaw.com/downey/",
-    "lang": "en",
-    "kind": "city",
-    "city": "Downey"
-  },
-  {
-    "path": "/inglewood/",
-    "url": "https://results.rhapilaw.com/inglewood/",
-    "lang": "en",
-    "kind": "city",
-    "city": "Inglewood"
-  },
-  {
-    "path": "/paramount/",
-    "url": "https://results.rhapilaw.com/paramount/",
-    "lang": "en",
-    "kind": "city",
-    "city": "Paramount"
-  },
-  {
-    "path": "/baldwin-park/",
-    "url": "https://results.rhapilaw.com/baldwin-park/",
-    "lang": "en",
-    "kind": "city",
-    "city": "Baldwin Park"
-  },
-  {
-    "path": "/bellflower/",
-    "url": "https://results.rhapilaw.com/bellflower/",
-    "lang": "en",
-    "kind": "city",
-    "city": "Bellflower"
-  },
-  {
-    "path": "/lynwood/",
-    "url": "https://results.rhapilaw.com/lynwood/",
-    "lang": "en",
-    "kind": "city",
-    "city": "Lynwood"
-  },
-  {
-    "path": "/norwalk/",
-    "url": "https://results.rhapilaw.com/norwalk/",
-    "lang": "en",
-    "kind": "city",
-    "city": "Norwalk"
-  },
-  {
-    "path": "/pico-rivera/",
-    "url": "https://results.rhapilaw.com/pico-rivera/",
-    "lang": "en",
-    "kind": "city",
-    "city": "Pico Rivera"
-  },
-  {
-    "path": "/los-angeles/",
-    "url": "https://results.rhapilaw.com/los-angeles/",
-    "lang": "en",
-    "kind": "city",
-    "city": "Los Angeles"
-  },
-  {
     "path": "/attorneys/compton/",
     "url": "https://results.rhapilaw.com/attorneys/compton/",
     "lang": "en",
@@ -209,11 +104,88 @@
     "city": "Pico Rivera"
   },
   {
+    "path": "/attorneys/santa-clarita/",
+    "url": "https://results.rhapilaw.com/attorneys/santa-clarita/",
+    "lang": "en",
+    "kind": "variant-b",
+    "city": "Santa Clarita"
+  },
+  {
+    "path": "/attorneys/beverly-hills/",
+    "url": "https://results.rhapilaw.com/attorneys/beverly-hills/",
+    "lang": "en",
+    "kind": "variant-b",
+    "city": "Beverly Hills"
+  },
+  {
+    "path": "/attorneys/whittier/",
+    "url": "https://results.rhapilaw.com/attorneys/whittier/",
+    "lang": "en",
+    "kind": "variant-b",
+    "city": "Whittier"
+  },
+  {
+    "path": "/attorneys/diamond-bar/",
+    "url": "https://results.rhapilaw.com/attorneys/diamond-bar/",
+    "lang": "en",
+    "kind": "variant-b",
+    "city": "Diamond Bar"
+  },
+  {
+    "path": "/attorneys/santa-monica/",
+    "url": "https://results.rhapilaw.com/attorneys/santa-monica/",
+    "lang": "en",
+    "kind": "variant-b",
+    "city": "Santa Monica"
+  },
+  {
+    "path": "/attorneys/burbank/",
+    "url": "https://results.rhapilaw.com/attorneys/burbank/",
+    "lang": "en",
+    "kind": "variant-b",
+    "city": "Burbank"
+  },
+  {
+    "path": "/attorneys/encino/",
+    "url": "https://results.rhapilaw.com/attorneys/encino/",
+    "lang": "en",
+    "kind": "variant-b",
+    "city": "Encino"
+  },
+  {
+    "path": "/attorneys/sherman-oaks/",
+    "url": "https://results.rhapilaw.com/attorneys/sherman-oaks/",
+    "lang": "en",
+    "kind": "variant-b",
+    "city": "Sherman Oaks"
+  },
+  {
     "path": "/attorneys/los-angeles/",
     "url": "https://results.rhapilaw.com/attorneys/los-angeles/",
     "lang": "en",
     "kind": "variant-b",
     "city": "Los Angeles"
+  },
+  {
+    "path": "/attorneys/truck-accident/",
+    "url": "https://results.rhapilaw.com/attorneys/truck-accident/",
+    "lang": "en",
+    "kind": "case",
+    "city": "truck-accident"
+  },
+  {
+    "path": "/attorneys/uber-lyft-accident/",
+    "url": "https://results.rhapilaw.com/attorneys/uber-lyft-accident/",
+    "lang": "en",
+    "kind": "case",
+    "city": "uber-lyft-accident"
+  },
+  {
+    "path": "/attorneys/hit-and-run/",
+    "url": "https://results.rhapilaw.com/attorneys/hit-and-run/",
+    "lang": "en",
+    "kind": "case",
+    "city": "hit-and-run"
   },
   {
     "path": "/no-fee-unless-we-win/",
@@ -274,111 +246,6 @@
     "url": "https://results.rhapilaw.com/es/",
     "lang": "es",
     "kind": "hub"
-  },
-  {
-    "path": "/es/compton/",
-    "url": "https://results.rhapilaw.com/es/compton/",
-    "lang": "es",
-    "kind": "city",
-    "city": "Compton"
-  },
-  {
-    "path": "/es/huntington-park/",
-    "url": "https://results.rhapilaw.com/es/huntington-park/",
-    "lang": "es",
-    "kind": "city",
-    "city": "Huntington Park"
-  },
-  {
-    "path": "/es/van-nuys/",
-    "url": "https://results.rhapilaw.com/es/van-nuys/",
-    "lang": "es",
-    "kind": "city",
-    "city": "Van Nuys"
-  },
-  {
-    "path": "/es/pomona/",
-    "url": "https://results.rhapilaw.com/es/pomona/",
-    "lang": "es",
-    "kind": "city",
-    "city": "Pomona"
-  },
-  {
-    "path": "/es/palmdale/",
-    "url": "https://results.rhapilaw.com/es/palmdale/",
-    "lang": "es",
-    "kind": "city",
-    "city": "Palmdale"
-  },
-  {
-    "path": "/es/hawthorne/",
-    "url": "https://results.rhapilaw.com/es/hawthorne/",
-    "lang": "es",
-    "kind": "city",
-    "city": "Hawthorne"
-  },
-  {
-    "path": "/es/downey/",
-    "url": "https://results.rhapilaw.com/es/downey/",
-    "lang": "es",
-    "kind": "city",
-    "city": "Downey"
-  },
-  {
-    "path": "/es/inglewood/",
-    "url": "https://results.rhapilaw.com/es/inglewood/",
-    "lang": "es",
-    "kind": "city",
-    "city": "Inglewood"
-  },
-  {
-    "path": "/es/paramount/",
-    "url": "https://results.rhapilaw.com/es/paramount/",
-    "lang": "es",
-    "kind": "city",
-    "city": "Paramount"
-  },
-  {
-    "path": "/es/baldwin-park/",
-    "url": "https://results.rhapilaw.com/es/baldwin-park/",
-    "lang": "es",
-    "kind": "city",
-    "city": "Baldwin Park"
-  },
-  {
-    "path": "/es/bellflower/",
-    "url": "https://results.rhapilaw.com/es/bellflower/",
-    "lang": "es",
-    "kind": "city",
-    "city": "Bellflower"
-  },
-  {
-    "path": "/es/lynwood/",
-    "url": "https://results.rhapilaw.com/es/lynwood/",
-    "lang": "es",
-    "kind": "city",
-    "city": "Lynwood"
-  },
-  {
-    "path": "/es/norwalk/",
-    "url": "https://results.rhapilaw.com/es/norwalk/",
-    "lang": "es",
-    "kind": "city",
-    "city": "Norwalk"
-  },
-  {
-    "path": "/es/pico-rivera/",
-    "url": "https://results.rhapilaw.com/es/pico-rivera/",
-    "lang": "es",
-    "kind": "city",
-    "city": "Pico Rivera"
-  },
-  {
-    "path": "/es/los-angeles/",
-    "url": "https://results.rhapilaw.com/es/los-angeles/",
-    "lang": "es",
-    "kind": "city",
-    "city": "Los Angeles"
   },
   {
     "path": "/es/attorneys/compton/",
@@ -479,11 +346,88 @@
     "city": "Pico Rivera"
   },
   {
+    "path": "/es/attorneys/santa-clarita/",
+    "url": "https://results.rhapilaw.com/es/attorneys/santa-clarita/",
+    "lang": "es",
+    "kind": "variant-b",
+    "city": "Santa Clarita"
+  },
+  {
+    "path": "/es/attorneys/beverly-hills/",
+    "url": "https://results.rhapilaw.com/es/attorneys/beverly-hills/",
+    "lang": "es",
+    "kind": "variant-b",
+    "city": "Beverly Hills"
+  },
+  {
+    "path": "/es/attorneys/whittier/",
+    "url": "https://results.rhapilaw.com/es/attorneys/whittier/",
+    "lang": "es",
+    "kind": "variant-b",
+    "city": "Whittier"
+  },
+  {
+    "path": "/es/attorneys/diamond-bar/",
+    "url": "https://results.rhapilaw.com/es/attorneys/diamond-bar/",
+    "lang": "es",
+    "kind": "variant-b",
+    "city": "Diamond Bar"
+  },
+  {
+    "path": "/es/attorneys/santa-monica/",
+    "url": "https://results.rhapilaw.com/es/attorneys/santa-monica/",
+    "lang": "es",
+    "kind": "variant-b",
+    "city": "Santa Monica"
+  },
+  {
+    "path": "/es/attorneys/burbank/",
+    "url": "https://results.rhapilaw.com/es/attorneys/burbank/",
+    "lang": "es",
+    "kind": "variant-b",
+    "city": "Burbank"
+  },
+  {
+    "path": "/es/attorneys/encino/",
+    "url": "https://results.rhapilaw.com/es/attorneys/encino/",
+    "lang": "es",
+    "kind": "variant-b",
+    "city": "Encino"
+  },
+  {
+    "path": "/es/attorneys/sherman-oaks/",
+    "url": "https://results.rhapilaw.com/es/attorneys/sherman-oaks/",
+    "lang": "es",
+    "kind": "variant-b",
+    "city": "Sherman Oaks"
+  },
+  {
     "path": "/es/attorneys/los-angeles/",
     "url": "https://results.rhapilaw.com/es/attorneys/los-angeles/",
     "lang": "es",
     "kind": "variant-b",
     "city": "Los Angeles"
+  },
+  {
+    "path": "/es/attorneys/truck-accident/",
+    "url": "https://results.rhapilaw.com/es/attorneys/truck-accident/",
+    "lang": "es",
+    "kind": "case",
+    "city": "truck-accident"
+  },
+  {
+    "path": "/es/attorneys/uber-lyft-accident/",
+    "url": "https://results.rhapilaw.com/es/attorneys/uber-lyft-accident/",
+    "lang": "es",
+    "kind": "case",
+    "city": "uber-lyft-accident"
+  },
+  {
+    "path": "/es/attorneys/hit-and-run/",
+    "url": "https://results.rhapilaw.com/es/attorneys/hit-and-run/",
+    "lang": "es",
+    "kind": "case",
+    "city": "hit-and-run"
   },
   {
     "path": "/es/no-fee-unless-we-win/",

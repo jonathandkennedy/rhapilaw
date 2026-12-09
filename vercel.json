@@ -29,6 +29,40 @@
   ],
   "redirects": [
     {
+      "source": "/:city(compton|huntington-park|van-nuys|pomona|palmdale|hawthorne|downey|inglewood|paramount|baldwin-park|bellflower|lynwood|norwalk|pico-rivera|los-angeles)",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "es"
+        }
+      ],
+      "destination": "/es/attorneys/:city/",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/:city(compton|huntington-park|van-nuys|pomona|palmdale|hawthorne|downey|inglewood|paramount|baldwin-park|bellflower|lynwood|norwalk|pico-rivera|los-angeles)",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/attorneys/:city/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:city(compton|huntington-park|van-nuys|pomona|palmdale|hawthorne|downey|inglewood|paramount|baldwin-park|bellflower|lynwood|norwalk|pico-rivera|los-angeles)",
+      "destination": "/attorneys/:city/",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/:city(compton|huntington-park|van-nuys|pomona|palmdale|hawthorne|downey|inglewood|paramount|baldwin-park|bellflower|lynwood|norwalk|pico-rivera|los-angeles)",
+      "destination": "/es/attorneys/:city/",
+      "statusCode": 301
+    },
+    {
       "source": "/es/:path*",
       "has": [
         {

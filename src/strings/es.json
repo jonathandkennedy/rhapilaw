@@ -150,8 +150,8 @@
   "footer_sol": "En California, por lo general tiene dos años desde el choque para presentar la demanda. Si involucra a la ciudad o a una agencia de tránsito, el aviso puede ser de seis meses. La evidencia se desaparece mucho antes.",
   "footer_ad": "Publicidad de abogados. Abogado responsable: Robert Hindin. Contactarnos no crea una relación abogado-cliente. Los resultados anteriores no garantizan un resultado similar. “No paga si no ganamos” significa que no hay honorarios de abogado a menos que recuperemos dinero para usted; pueden aplicar costos del caso.",
   "footer_copy": "© {year} Robert Hindin &amp; Associates. Todos los derechos reservados.",
-  "hub_title": "Abogados de accidentes de auto · 14 ciudades del condado de LA | Robert Hindin & Associates",
-  "hub_desc": "Páginas de accidentes de auto de Robert Hindin & Associates para Compton, Huntington Park, Van Nuys, Pomona, Palmdale, Hawthorne, Downey, Inglewood, Paramount, Baldwin Park, Bellflower, Lynwood, Norwalk y Pico Rivera. En inglés y español. (310) 564-7911.",
+  "hub_title": "Abogados de accidentes de auto · Ciudades del condado de LA | Robert Hindin & Associates",
+  "hub_desc": "Páginas de accidentes de auto de Robert Hindin & Associates para las ciudades del condado de Los Angeles, más páginas de camión, Uber y Lyft, y choque y fuga. En inglés y español.",
   "hub_eyebrow": "Condado de Los Angeles",
   "hub_h1": "¿Choque? Elija su ciudad.",
   "hub_sub": "Una firma, una oficina real en West Los Angeles, un solo teléfono. Cada página está en inglés y en español. La aseguradora ya tiene abogado. Usted también debería.",
@@ -165,7 +165,6 @@
   "footer_legal_h": "Legal",
   "footer_privacy": "Política de privacidad",
   "footer_terms": "Términos de uso",
-  "footer_hub": "Todas las ciudades",
   "footer_site": "Sitio web de la firma",
   "footer_reviews": "Reseñas en Google",
   "footer_alt_lang": "View this page in English",
@@ -228,10 +227,9 @@
     "moto_faq_q": "No traía casco. ¿Aún hay caso?",
     "moto_faq_a": "En la mayoría de las situaciones, sí. El casco puede afectar una parte de los daños — no borra la culpa del otro conductor. No deje que el ajustador lo asuste para que no reclame."
   },
-  "hub_grid_h2_b": "Abogados de accidentes de auto por ciudad — juego de prueba B",
+  "hub_grid_h2_b": "Abogados de accidentes de auto por ciudad",
   "hub_grid_h2_sl": "Páginas de campaña y enlaces de sitio",
-  "hub_sec_a": "El juego original. Titular con empatía, una sola oferta, una pantalla hasta el formulario.",
-  "hub_sec_b": "Las mismas 14 ciudades con la estructura de encabezados orientada al abogado: tipos de casos, abiertos 24 horas, por qué acudir a un abogado, y un segundo formulario abajo. Córralas contra el juego A con las mismas palabras clave.",
+  "hub_sec_b": "Una página por ciudad, en inglés y en español, cada una con su información local. Las direcciones antiguas /<ciudad>/ redirigen aquí.",
   "hub_sec_sl": "Páginas independientes hechas para usarse como enlaces de sitio en Google Ads, y para responder las preguntas que impiden que un clic se convierta.",
   "sl_trust_1": "★ 5.0 · {reviewCount} reseñas",
   "sl_trust_2": "Más de $500M recuperados",
@@ -240,7 +238,6 @@
   "sl_or": "o",
   "sl_form_link": "deje su número y lo llamamos",
   "sl_related_h": "Siga leyendo",
-  "sl_back_hub": "Ver todas las ciudades",
   "cta_call": "Llame ahora — consulta gratis",
   "form_or": "o deje su número",
   "band_h": "Hable con una persona de verdad ahora mismo.",
@@ -248,5 +245,7 @@
   "header_call_lab": "Llame 24/7",
   "rental_h2": "Pregúntenos por nuestro carro de renta",
   "rental_p": "Un choque en {City} normalmente lo deja sin carro justo cuando más lo necesita: para ir al doctor, al trabajo, por los niños. Si su carro está en el taller o fue pérdida total, pregúntenos por un carro de renta mientras se resuelve el reclamo por daños. También nos encargamos de la aseguradora en lo del vehículo, para que usted no tenga que andar persiguiendo a un ajustador por un carro prestado además de todo lo demás.",
-  "rental_cta": "Pregunte por un carro de renta"
+  "rental_cta": "Pregunte por un carro de renta",
+  "hub_grid_h2_cases": "Páginas por tipo de caso",
+  "hub_sec_cases": "Páginas de camión, Uber y Lyft, y choque y fuga para búsquedas que no son de un choque de carro común."
 }

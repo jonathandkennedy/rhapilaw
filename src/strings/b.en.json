@@ -1,9 +1,9 @@
 {
   "_note": "Variant B (test set at /attorneys/<city>/). Merged OVER strings/en.json, so anything not listed here is inherited. Heading structure is fixed by the client: H1, then H2 cases (5 H3), H2 open 24 hours, H2 why turn (5 H3), H2 schedule.",
-  "meta_title": "{City} Car Accident Lawyer | Free 24/7 Case Review | Robert Hindin & Associates",
-  "meta_desc": "{City} car accident lawyer. No fee unless we win, a real person answers 24/7 in English and Spanish, over {totalRecovered} recovered since 1975. Free case review.",
+  "meta_title": "{City} Car Accident Lawyer | Free Consultation 24/7 | Robert Hindin & Associates",
+  "meta_desc": "{City} car accident lawyer. No fee unless we win, a real person answers 24/7 in English and Spanish, over {totalRecovered} recovered since 1975. Free consultation.",
   "b_h1": "{City} Car Accident Lawyers &amp; Attorneys",
-  "b_hero_tagline": "Auto accident and personal injury lawyers for {City} drivers, passengers and pedestrians.",
+  "b_hero_tagline": "Auto accident lawyers near you in {City}. Free consultation, 24/7.",
   "b_hero_sub": "The insurance company is already working — to pay you less. A {City} car accident attorney at Robert Hindin &amp; Associates takes those calls instead. The firm has represented injured people in California since 1975 and has never represented an insurance company. Free consultation. No fees unless we win.",
   "b_h2_cases": "Types of cases our {City} car accident attorneys represent",
   "b_cases_intro": "Every crash is different. What they have in common is an adjuster deciding what your injury is worth before you have said a word. These are the {City} cases we handle most.",

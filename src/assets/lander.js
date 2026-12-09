@@ -7,6 +7,9 @@
   var root = document.documentElement;
   var LANG = root.getAttribute("lang") || "en";
   var CITY = root.getAttribute("data-city") || "";
+  // Case-type pages (truck, rideshare, hit_and_run) tag every event and the lead. The thank-you page has no
+  // attribute of its own, so it takes the case type from the lead that was just sent.
+  var CASE_TYPE = root.getAttribute("data-case-type") || "";
 
   var KW_TOKEN = "", KEYWORD = "", qs = null;
   try {
@@ -39,12 +42,20 @@
 
   // Hide the sticky call bar while someone is typing, so it never sits on top of the submit button.
   document.addEventListener("focusin", function (e) { if (e.target.closest && e.target.closest("form") && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) root.classList.add("kb-open"); });
-  document.addEventListener("focusout", function () { root.classList.remove("kb-open"); });
+  // Bring it back a beat later, and only once focus has left the form: removing it on mousedown made the bar
+  // reappear under the pointer, so a click aimed at "Call me" near the bottom of a narrow window landed on the bar.
+  document.addEventListener("focusout", function () {
+    setTimeout(function () {
+      var a = document.activeElement;
+      if (!(a && a.closest && a.closest("form") && /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(a.tagName))) root.classList.remove("kb-open");
+    }, 300);
+  });
 
   function track(ev, data) {
     try {
       window.dataLayer = window.dataLayer || [];
       var o = { event: ev, lang: LANG, language: LANG, city: CITY, kw: KW_TOKEN, keyword: KEYWORD, variant: root.getAttribute("data-variant") || "a" };
+      if (CASE_TYPE) o.case_type = CASE_TYPE;
       if (data) for (var k in data) o[k] = data[k];
       if (typeof window.gtag === "function") { var params = {}; for (var pk in o) if (pk !== "event") params[pk] = o[pk]; window.gtag("event", ev, params); }
       window.dataLayer.push(o);
@@ -62,6 +73,7 @@
   // the thank-you page reports it, so the event can't be lost to the redirect and a reload can't count it twice.
   var pending = null;
   try { pending = JSON.parse(recall("rha_lead_pending") || "null"); } catch (e) {}
+  if (!CASE_TYPE && document.querySelector("form.qual-form")) try { CASE_TYPE = (pending && pending.case_type) || (JSON.parse(recall("rha_lead") || "{}").case_type) || ""; } catch (e) {}
   if (pending && document.querySelector("form.qual-form")) {
     store("rha_lead_pending", null);
     track("lead_submit", pending);
@@ -146,9 +158,10 @@
       practice: form.querySelector('input[name="practice"]').value,
       page: location.href, source: srcIn ? srcIn.value : "", kw: KW_TOKEN, keyword: KEYWORD, gclid: GCLID,
       variant: (form.querySelector('input[name="variant"]') || {}).value || "a",
+      case_type: CASE_TYPE,
       submitted_at: new Date().toISOString(),
       tcpa: S.form_tcpa ? S.form_tcpa.replace(/<[^>]+>/g, "") : "",
-      _subject: "New lead: " + form.querySelector('input[name="city"]').value + " (" + LANG.toUpperCase() + (KW_TOKEN ? ", " + KW_TOKEN : "") + ") — " + name
+      _subject: "New lead: " + form.querySelector('input[name="city"]').value + (CASE_TYPE ? " " + CASE_TYPE : "") + " (" + LANG.toUpperCase() + (KW_TOKEN ? ", " + KW_TOKEN : "") + ") — " + name
     };
     var endpoint = form.getAttribute("data-endpoint") || "";
     var thanks = form.getAttribute("data-thankyou") || "/thank-you/";
@@ -156,8 +169,9 @@
     btn.disabled = true; btn.innerHTML = S.form_sending || "Sending…";
 
     function done() {
-      store("rha_lead", JSON.stringify({ name: name, phone: digits, city: payload.city, city_slug: payload.city_slug, lang: LANG, kw: KW_TOKEN }));
+      store("rha_lead", JSON.stringify({ name: name, phone: digits, city: payload.city, city_slug: payload.city_slug, lang: LANG, kw: KW_TOKEN, case_type: CASE_TYPE }));
       var ev = { practice: payload.practice, lang: LANG, language: LANG, city: payload.city, kw: KW_TOKEN, keyword: KEYWORD, variant: payload.variant, form_page: location.pathname };
+      if (CASE_TYPE) ev.case_type = CASE_TYPE;
       // No session storage (private mode, blocked storage): report it from this page rather than not at all.
       if (!store("rha_lead_pending", JSON.stringify(ev))) track("lead_submit", ev);
       location.href = thanks;

@@ -2,8 +2,8 @@
   "_note": "Per-city overrides for set B, merged over strings/b.<lang>.json. From the Google Ads keyword reviews of 30 Sep 2026 and the Quality Score spec of 12 Oct 2026. Titles, H1s and meta descriptions now come from b.<lang>.json for every city.",
   "los-angeles": {
     "en": {
-      "b_hero_tagline": "Car crash, auto accident and personal injury lawyers for Los Angeles drivers and passengers",
-      "b_hero_sub": "Car wreck, truck, motorcycle, pedestrian, Uber/Lyft or hit and run: the insurance company is already working to pay you less. A Los Angeles car accident attorney at Robert Hindin &amp; Associates takes those calls instead. Injured people only since 1975, never an insurance company. Free consultation. No fees unless we win.",
+      "b_hero_tagline": "Car accident lawyers near you in Los Angeles County. Free consultation, 24/7.",
+      "b_hero_sub": "Car crash, auto accident, truck, motorcycle, pedestrian, Uber/Lyft or hit and run: the insurance company is already working to pay you less. A Los Angeles car accident attorney at Robert Hindin &amp; Associates takes those calls instead. Injured people only since 1975, never an insurance company. Free consultation. No fees unless we win.",
       "areaServed": [
         "Beverly Hills",
         "Woodland Hills",
@@ -21,12 +21,13 @@
           "h": "Serving Beverly Hills, Woodland Hills, Long Beach and all of LA County",
           "p": [
             "Our office is on Olympic Boulevard in West Los Angeles, a short drive from Beverly Hills and Century City. We represent people hurt in crashes across Los Angeles County, from Woodland Hills and the rest of the San Fernando Valley along the 101, to Long Beach and the 405 and 710 corridor to the south.",
-            "You do not need to come to the office to get started. The free case review happens by phone, at any hour, in English or Spanish."
+            "You do not need to come to the office to get started. The free consultation happens by phone, at any hour, in English or Spanish."
           ]
         }
       ]
     },
     "es": {
+      "b_hero_tagline": "Su abogado de accidentes en Los Angeles y abogado de choque. Abogados de accidentes cerca de usted, consulta gratis, 24/7.",
       "b_hero_sub": "Choque de carro, camión, moto, Uber o Lyft, atropello o choque y fuga: la aseguradora ya está trabajando para pagarle menos. Si busca un abogado de accidente de carro o un abogado de choque en Los Ángeles, nuestros abogados de accidentes se encargan de la aseguradora por usted. Solo lesionados desde 1975, nunca una aseguradora. Consulta gratis. No paga si no ganamos."
     }
   },

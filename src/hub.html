@@ -13,11 +13,11 @@
 <link rel="stylesheet" href="{{site.pathPrefix}}/assets/styles.css">
 {{page.gtmHead}}
 </head>
-<body class="hub">
+<body id="top" class="hub">
 {{page.gtmBody}}
 <header class="hdr">
   <div class="wrap hdr__in">
-    <a class="logo" href="{{page.hubHref}}" aria-label="Robert Hindin &amp; Associates"><img src="{{site.pathPrefix}}/assets/logo-white-420.png" srcset="{{site.pathPrefix}}/assets/logo-white-210.png 1x, {{site.pathPrefix}}/assets/logo-white-420.png 2x" alt="Robert Hindin &amp; Associates" width="210" height="34"></a>
+    <a class="logo" href="#top" aria-label="Robert Hindin &amp; Associates"><img src="{{site.pathPrefix}}/assets/logo-white-420.png" srcset="{{site.pathPrefix}}/assets/logo-white-210.png 1x, {{site.pathPrefix}}/assets/logo-white-420.png 2x" alt="Robert Hindin &amp; Associates" width="210" height="34"></a>
     <div class="hdr__right">
       <a class="btn btn--call hdr__callbtn" href="tel:{{site.phoneTel}}" data-track="phone_click"><span class="btn__ico" aria-hidden="true">&#9742;</span><span class="btn__lab">{{header_call_lab}}</span><span class="btn__num">{{site.phoneDisplay}}</span></a>
       <a class="lang" href="{{page.toggleHref}}" hreflang="{{page.toggleLang}}" lang="{{page.toggleLang}}">{{lang_toggle}}</a>
@@ -41,22 +41,22 @@
     <span>{{stat_1}}</span><span>{{stat_2}}</span><span>{{stat_3}}</span><span>{{stat_4}}</span>
   </div>
 </section>
-<section class="hub__cities" id="cities">
-  <div class="wrap">
-    <h2>{{hub_grid_h2}}</h2>
-    <p class="hub__lead">{{hub_sec_a}}</p>
-    <ul class="city-grid">
-{{page.cityCards}}
-    </ul>
-    <p class="hub__note">{{hub_not_listed}}</p>
-  </div>
-</section>
 <section class="hub__cities hub__cities--b" id="attorneys">
   <div class="wrap">
     <h2>{{hub_grid_h2_b}}</h2>
     <p class="hub__lead">{{hub_sec_b}}</p>
     <ul class="city-grid">
 {{page.variantBCards}}
+    </ul>
+    <p class="hub__note">{{hub_not_listed}}</p>
+  </div>
+</section>
+<section class="hub__cities hub__cities--case" id="cases">
+  <div class="wrap">
+    <h2>{{hub_grid_h2_cases}}</h2>
+    <p class="hub__lead">{{hub_sec_cases}}</p>
+    <ul class="city-grid">
+{{page.caseCards}}
     </ul>
   </div>
 </section>
@@ -86,7 +86,7 @@
 </section>
 </main>
 {{page.footer}}
-<div class="sticky"><a class="sticky__call" href="tel:{{site.phoneTel}}" data-track="phone_click">{{sticky_call}}</a><a class="sticky__form" href="#cities">{{hub_grid_h2}}</a></div>
+<div class="sticky"><a class="sticky__call" href="tel:{{site.phoneTel}}" data-track="phone_click">{{sticky_call}}</a><a class="sticky__form" href="#attorneys">{{hub_grid_h2}}</a></div>
 <script>window.__RHA_S={{page.strJson}};window.__RHA_KW={{page.kwJson}};</script>
 <script src="{{site.pathPrefix}}/assets/lander.js"></script>
 </body>

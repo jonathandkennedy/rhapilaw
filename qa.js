@@ -14,6 +14,7 @@ const BEN = JSON.parse(fs.readFileSync(path.join(__dirname, "src/strings/b.en.js
 const BOVR = JSON.parse(fs.readFileSync(path.join(__dirname, "src/strings/b.overrides.json"), "utf8"));
 const BES = JSON.parse(fs.readFileSync(path.join(__dirname, "src/strings/b.es.json"), "utf8"));
 const LP = JSON.parse(fs.readFileSync(path.join(__dirname, "src/localproof.json"), "utf8"));
+const CASES = JSON.parse(fs.readFileSync(path.join(__dirname, "src/cases.json"), "utf8")).cases;
 const TR = lang => site.totalRecovered[lang];
 const words = t => t.trim().split(/\s+/).filter(Boolean);
 /** Visible text of <main>, for the "first 150 words" keyword checks. */
@@ -100,10 +101,25 @@ function common(label, html, lang, logical, xDefaultLang, indexable, allow24) {
   ok(!/href="[^"]*[?&]lang=/.test(html), `${label}: internal link still uses ?lang=`);
   ok(html.includes(indexable ? 'content="index, follow"' : 'content="noindex, nofollow"'), `${label}: robots`);
   ok(html.includes(`href="${lang === "es" ? "/es" : ""}/privacy/"`) && html.includes(`href="${lang === "es" ? "/es" : ""}/terms/"`), `${label}: footer privacy/terms links`);
-  const set = logical.startsWith("/attorneys/") ? "/attorneys" : "";
-  for (const c of cities) ok(html.includes(`href="${lang === "es" ? "/es" : ""}${set}/${c.slug}/"`), `${label}: footer cross-link to ${c.name} (${set || "set A"})`);
+  for (const c of cities) ok(html.includes(`href="${lang === "es" ? "/es" : ""}/attorneys/${c.slug}/"`), `${label}: footer cross-link to ${c.name}`);
   const ftr = (html.match(/<p class="ftr__cities">[\s\S]*?<\/p>/) || [""])[0];
-  ok(set ? !/href="(\/es)?\/(?!attorneys\/)[a-z-]+\/"/.test(ftr) : !/\/attorneys\//.test(ftr), `${label}: footer city links must stay in the visitor's set`);
+  ok(!/href="(\/es)?\/(?!attorneys\/)[a-z-]+\/"/.test(ftr), `${label}: footer city links must point at /attorneys/ (set A is retired)`);
+  // --- handoff 8 Dec 2026, P5: nothing sends a visitor to the hub (the PPC team's URL picker) ---
+  if (logical !== "/") {
+    ok(!/href="(https:\/\/results\.rhapilaw\.com)?(\/es)?\/"/.test(html), `${label}: links to the hub`);
+    ok(!html.includes(EN.hub_h1) && !/All cities|Todas las ciudades|See all city pages/.test(html), `${label}: hub link text`);
+  }
+  ok(/<a class="logo" href="#top"/.test(html) && /<body id="top"/.test(html), `${label}: header logo goes to the top of this page`);
+  // --- P6: the "Website" field is the honeypot: hidden at every breakpoint, out of the tab order, never autofilled ---
+  for (const f of (html.match(/<form [^>]*class="lead-form"[\s\S]*?<\/form>/g) || [])) {
+    ok(f.includes('<div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>'), `${label}: honeypot markup`);
+    ok((f.match(/<label class="field">/g) || []).length === 2 && f.includes('name="name"') && f.includes('name="phone"'), `${label}: the form stays at two visible fields`);
+  }
+  if (html.includes('class="hp"')) {
+    const css = (html.match(/<style>([^<]*)<\/style>/) || [])[1] || "";
+    ok(/(^|[}\n])\.hp\{position:absolute;left:-9999px;[^}]*\}/.test(css), `${label}: .hp must be positioned off-screen outside any media query`);
+    ok(!/@media[^{]*\{[^@]*\.hp\{/.test(css), `${label}: no breakpoint may restyle .hp`);
+  }
   ok(html.includes(`href="${lang === "es" ? "" : "/es"}${logical}"`), `${label}: footer/header link to other language`);
   ok(text.includes("11400 W Olympic Blvd, Suite 200"), `${label}: office address`);
   ok((text.match(/\(310\) 564-7911/g) || []).length >= 3, `${label}: phone`);
@@ -144,119 +160,179 @@ function common(label, html, lang, logical, xDefaultLang, indexable, allow24) {
   if (lang === "es") ok(!TU.test(text.replace(/Kyle, Abby, and Ismael[\s\S]*?recover\./g, "")), `${label}: tú-register on ES page`);
 }
 
-for (const c of cities) for (const lang of ["en", "es"]) {
-  const logical = `/${c.slug}/`;
-  const label = (lang === "es" ? "/es" : "") + logical;
-  const html = read((lang === "es" ? "/es" : "") + logical);
-  const text = strip(html);
-  common(label, html, lang, logical, c.defaultLang, true, false);
-  ok(html.includes(`<input type="hidden" name="lang" value="${lang}">`), `${label}: form lang`);
-  ok(html.includes(`data-thankyou="${lang === "es" ? "/es" : ""}/thank-you/"`), `${label}: thank-you redirect in page language`);
-  ok(!/Google Guaranteed/i.test(text), `${label}: fake badge`);
-  ok(!/130\+/.test(text), `${label}: stale 130+ review count`);
-  ok(html.includes('id="faq-5"') && !/<details/.test(html), `${label}: FAQ not an accordion`);
-  ok(html.includes(`<h2>${(lang === "es" ? ES : EN).rental_h2}</h2>`) && html.includes('class="rental"'), `${label}: rental car H2`);
-  const h1A = lang === "es" ? `Abogado de Accidentes de Auto en ${c.name}` : `${c.name} Car Accident Lawyer`;
-  ok(html.includes(`<h1 class="h1-kw">${h1A}</h1>`) && (html.match(/<h1/g) || []).length === 1, `${label}: H1 must be the keyword "${h1A}"`);
-  ok(/<p class="lead-h2">[^<]+<br>/.test(html), `${label}: the emotional line moves to p.lead-h2`);
-  ok(html.indexOf('class="localproof"') > html.indexOf('class="local"') && html.indexOf('class="localproof"') < html.indexOf('class="rental"'), `${label}: local proof between the local strip and the rental section`);
-  ok(/<div class="hero__cta">[\s\S]*?<\/div>\s*<div class="say">/.test(html), `${label}: what-to-say box beside the hero call button`);
-  ok(/srcset="\/assets\/img\/hindin-team-480\.webp 480w, \/assets\/img\/hindin-team-640\.webp 640w, \/assets\/img\/hindin-team\.webp 1080w"/.test(html), `${label}: hero image srcset`);
-  for (const n of ["Julio Barberena", "Rob Cruize", "Chelsea Israelsky"]) ok(text.includes(n), `${label}: review ${n}`);
-  ok(html.includes('window.__RHA_KW=') && html.includes('<input type="hidden" name="kw" value="">') && html.includes('class="kw"'), `${label}: keyword swap wired`);
-  ok((html.match(/class="callband/g) || []).length >= 2, `${label}: needs at least two mid-page call bands`);
-  ok(html.includes('class="hero__cta"'), `${label}: hero call CTA`);
-  ok(html.includes('"@type":"LegalService"') && html.includes(`"inLanguage":"${lang}"`), `${label}: JSON-LD`);
-  if (lang === "es") {
-    if (!c.isDefault) ok(text.includes(`para su choque en ${c.name}.`), `${label}: ES H1 city splice`);
-    ok(/<p class="ismael" >/.test(html) || /<p class="ismael">/.test(html), `${label}: Ismael line must be visible on ES`);
-    ok(text.includes("No tengo papeles"), `${label}: FAQ 5`);
-    ok(text.includes("Reseñas reales de Google"), `${label}: ES review frame`);
-    ok(text.includes("Publicidad de abogados") && text.includes("Abogado responsable: Robert Hindin"), `${label}: ES footer advertising`);
-  } else {
-    ok(/<p class="ismael" hidden>/.test(html), `${label}: Ismael line hidden on EN`);
-    ok(text.includes(`for your ${c.name} crash.`), `${label}: EN H1`);
+console.log("Set A retired (handoff 8 Dec 2026, P1)");
+{
+  // The 15 cities that had a set A page at /<slug>/. Each must 301 to /attorneys/<slug>/, both languages.
+  const LEGACY = ["compton", "huntington-park", "van-nuys", "pomona", "palmdale", "hawthorne", "downey", "inglewood", "paramount", "baldwin-park", "bellflower", "lynwood", "norwalk", "pico-rivera", "los-angeles"];
+  const v = JSON.parse(fs.readFileSync(path.join(__dirname, "vercel.json"), "utf8"));
+  const R = v.redirects || [];
+  /** First matching redirect for a path + query, the way Vercel evaluates them (in order, first match wins).
+   *  Supports the two source shapes used here: "/:name(a|b|c)" and the ?lang rules' regex sources. */
+  function resolve(p, query) {
+    for (const r of R) {
+      const src = r.source.replace(/:(\w+)\(([^)]+)\)/g, "(?<$1>$2)").replace(/:(\w+)\*/g, "(?<$1>.*)");
+      const m = p.replace(/\/$/, "").match(new RegExp("^" + src + "$"));
+      if (!m) continue;
+      if ((r.has || []).some(h => h.type !== "query" || query[h.key] !== h.value)) continue;
+      let d = r.destination;
+      for (const [k, val] of Object.entries(m.groups || {})) d = d.replace(new RegExp(`:${k}\\*?`), val);
+      return { to: d, status: r.statusCode || (r.permanent ? 308 : 307) };
+    }
+    return null;
   }
+  for (const slug of LEGACY) {
+    ok(cities.some(c => c.slug === slug), `legacy slug ${slug} has a set B page`);
+    for (const lang of ["en", "es"]) {
+      const pre = lang === "es" ? "/es" : "";
+      ok(!fs.existsSync(path.join(DIST, pre.slice(1), slug, "index.html")), `${pre}/${slug}/: set A page must not be built (it redirects)`);
+      for (const p of [`${pre}/${slug}/`, `${pre}/${slug}`]) {
+        const r = resolve(p, {});
+        ok(r && r.to === `${pre}/attorneys/${slug}/` && r.status === 301, `${p}: must 301 to ${pre}/attorneys/${slug}/ — got ${r ? r.status + " " + r.to : "none"}`);
+      }
+      // ?lang= on an old URL goes straight to the right language, in one hop.
+      const other = lang === "es" ? "en" : "es";
+      const r2 = resolve(`${pre}/${slug}/`, { lang: other });
+      ok(r2 && r2.to === `${other === "es" ? "/es" : ""}/attorneys/${slug}/` && r2.status === 301, `${pre}/${slug}/?lang=${other}: one 301 to the other language`);
+    }
+  }
+  for (const r of R) ok(!/[?]/.test(r.destination), `vercel.json: ${r.source} destination must not set its own query (Vercel then passes the visitor's gclid/UTM/kw through)`);
+  ok(!R.some(r => /attorneys/.test(r.source)), "vercel.json: nothing may redirect away from /attorneys/");
+  ok(!fs.existsSync(path.join(__dirname, "src/template.html")), "src/template.html (set A) is retired");
 }
 
-console.log("Variant B (test set)");
-for (const c of cities) for (const lang of ["en", "es"]) {
-  const logical = `/attorneys/${c.slug}/`;
+console.log("Set B landers (cities + case types)");
+const BPAGES = [];
+for (const c of cities) BPAGES.push({ c, slug: c.slug });
+const LA = cities.find(c => c.isDefault);
+for (const k of CASES) BPAGES.push({ c: LA, slug: k.slug, kase: k });
+ok(new Set(BPAGES.map(b => b.slug)).size === BPAGES.length, "set B slugs are unique (a case slug must not collide with a city)");
+for (const { c, slug, kase } of BPAGES) for (const lang of ["en", "es"]) {
+  const logical = `/attorneys/${slug}/`;
   const label = (lang === "es" ? "/es" : "") + logical;
   const html = read((lang === "es" ? "/es" : "") + logical);
-  const B = lang === "es" ? BES : BEN;
+  const B = lang === "es" ? BES : BEN, S = lang === "es" ? ES : EN, K = kase ? kase[lang] : null;
   common(label, html, lang, logical, c.defaultLang, true, true);
   const sub = v => v.replace(/\{City\}/g, c.name).replace(/\{totalRecovered\}/g, TR(lang)).replace(/&amp;/g, "&");
-  const O = (BOVR[c.slug] || {})[lang] || {};
-  const extra = ["h2 " + sub((lang === "es" ? ES : EN).lp_h2), ...(O.b_sections || []).map(s => "h2 " + s.h), "h2 " + (lang === "es" ? ES : EN).rental_h2];
+  const O = kase ? {} : (BOVR[c.slug] || {})[lang] || {};
   const want = [
-    "h1 " + sub(O.b_h1 || B.b_h1),
-    ...extra,
+    "h1 " + sub(K ? K.b_h1 : O.b_h1 || B.b_h1),
+    ...(K ? ["h2 " + K.h2] : []),
+    "h2 " + sub(S.lp_h2), ...(O.b_sections || []).map(s => "h2 " + s.h), "h2 " + S.rental_h2,
     "h2 " + sub(B.b_h2_cases),
     "h3 " + sub(B.b_case_1_t), "h3 " + sub(B.b_case_2_t), "h3 " + sub(B.b_case_3_t), "h3 " + sub(B.b_case_4_t), "h3 " + sub(B.b_case_5_t), "h3 " + sub(B.b_case_6_t), "h3 " + sub(B.b_case_7_t),
     "h2 " + sub(B.b_h2_24h),
     "h2 " + sub(B.b_h2_why),
     "h3 " + sub(B.b_why_1_t), "h3 " + sub(B.b_why_2_t), "h3 " + sub(B.b_why_3_t), "h3 " + sub(B.b_why_4_t), "h3 " + sub(B.b_why_5_t),
+    // Ported from set A (handoff 8 Dec 2026, P1), below "Why turn to…": FAQ, the three steps, the adjuster's tactics.
+    "h2 " + S.faq_h2,
+    "h2 " + S.steps_h2, "h3 " + S.step_1_t, "h3 " + S.step_2_t, "h3 " + S.step_3_t,
+    "h2 " + sub(S.ins_h2), "h3 " + S.tactic_1_t, "h3 " + S.tactic_2_t, "h3 " + S.tactic_3_t, "h3 " + S.tactic_4_t,
     "h2 " + sub(B.b_h2_schedule),
-  ];
+  ].map(x => x.replace(/&amp;/g, "&").replace(/<[^>]+>/g, ""));
   const got = headings(html);
   for (let i = 0; i < want.length; i++) ok(got[i] === want[i], `${label}: heading ${i + 1} must be "${want[i]}" — got "${got[i]}"`);
+  const text = strip(html), low = text.toLowerCase();
+  ok(html.includes('id="faq-5"') && !/<details/.test(html) && text.includes(lang === "es" ? "No tengo papeles" : "I don't have papers"), `${label}: all five FAQs, not an accordion`);
+  for (let i = 1; i <= 5; i++) ok(text.includes(strip(S[`faq_${i}_q`]).trim()), `${label}: FAQ ${i}`);
+  ok(html.indexOf('class="b-why"') < html.indexOf('class="faq"') && html.indexOf('class="faq"') < html.indexOf('class="steps"') && html.indexOf('class="steps"') < html.indexOf('class="ins"') && html.indexOf('class="ins"') < html.indexOf('class="b-schedule"'), `${label}: FAQ, steps and tactics sit between "Why turn to…" and the schedule section`);
   ok((html.match(/class="lead-form"/g) || []).length === 2, `${label}: two lead forms (hero + schedule)`);
-  if (O.meta_title) ok(html.includes(`<title>${O.meta_title.replace(/&/g, "&amp;")}</title>`), `${label}: override title`);
-  if (O.meta_desc) ok(html.includes(`<meta name="description" content="${O.meta_desc.replace(/&/g, "&amp;")}"`), `${label}: override meta description`);
-  if (O.b_hero_tagline) ok(html.includes(`<p class="hero__tagline">${O.b_hero_tagline}</p>`), `${label}: hero tagline`);
-  for (const n of (O.areaServed || [])) ok(html.includes(`{"@type":"City","name":"${n}"}`) && strip(html).includes(n), `${label}: serves ${n} (page copy and JSON-LD)`);
-  for (const x of (O.b_trust_more || [])) ok(html.includes(`<li>${x}</li>`), `${label}: hero bullet "${x}"`);
-  for (const sec of (O.b_sections || [])) for (const x of (sec.li || [])) ok(html.includes(`<li>${x}</li>`), `${label}: section item "${x.replace(/<[^>]+>/g, "").slice(0, 40)}…"`);
-  if (c.slug === "van-nuys" && lang === "en") {
-    const low = strip(html).toLowerCase();
-    for (const [k, n] of [["car accident lawyer", 4], ["near you", 2], ["next-day doctor", 2], ["rental car", 2]]) ok(low.split(k).length - 1 >= n, `${label}: "${k}" should appear at least ${n}x (keyword review, 30 Sep)`);
-    for (const n of ["Sherman Oaks", "North Hollywood", "Panorama City", "Encino", "Reseda", "Lake Balboa", "Sepulveda", "Van Nuys Boulevard", "405/101"]) ok(strip(html).includes(n), `${label}: local detail "${n}"`);
-    ok(!/Los Angeles, CA open 24 hours/.test(strip(html)) && /Van Nuys, CA open 24 hours/.test(strip(html)), `${label}: headings must be about Van Nuys`);
-  }
-  if (c.slug === "los-angeles" && lang === "en") {
-    const low = strip(html).toLowerCase();
-    for (const [k, n] of [["lawyer", 5], ["auto accident", 3], ["car wreck", 2], ["car crash", 2]]) ok(low.split(k).length - 1 >= n, `${label}: "${k}" should appear at least ${n}x (keyword review, 30 Sep)`);
-  }
   ok((html.match(/id="lead"/g) || []).length === 1 && html.includes('id="lead-bottom"'), `${label}: unique form ids`);
   ok((html.match(/<h1/g) || []).length === 1, `${label}: exactly one H1`);
-  ok(html.includes(`data-thankyou="${lang === "es" ? "/es" : ""}/attorneys/thank-you/"`), `${label}: variant B thank-you`);
-  ok(html.includes('<input type="hidden" name="variant" value="b">'), `${label}: variant flag on the lead`);
-  ok(html.includes('data-variant="b"'), `${label}: variant attribute for analytics`);
+  ok(html.includes(`<input type="hidden" name="lang" value="${lang}">`), `${label}: form lang`);
+  ok(html.includes(`data-thankyou="${lang === "es" ? "/es" : ""}/attorneys/thank-you/"`), `${label}: set B thank-you`);
+  ok(html.includes('<input type="hidden" name="variant" value="b">') && html.includes('data-variant="b"'), `${label}: variant flag on the lead and the page`);
+  ok(html.includes(`data-city="${c.name}"`) && html.includes(`<input type="hidden" name="city" value="${c.name}">`), `${label}: city on the page and the lead`);
+  ok(html.includes('window.__RHA_KW=') && html.includes('<input type="hidden" name="kw" value="">') && html.includes('class="kw"'), `${label}: keyword swap wired`);
   ok(html.includes(TR(lang)), `${label}: recovered total`);
-  // --- Quality Score spec, 12 Oct 2026 (§2.1, §3, §4, §7) ---
+  ok(!/Google Guaranteed/i.test(text) && !/130\+/.test(text), `${label}: fake badge or stale review count`);
+  ok(html.includes('"@type":"LegalService"') && html.includes(`"inLanguage":"${lang}"`), `${label}: JSON-LD`);
+  ok(/srcset="\/assets\/img\/hindin-team-480\.webp 480w, \/assets\/img\/hindin-team-640\.webp 640w, \/assets\/img\/hindin-team\.webp 1080w"/.test(html), `${label}: hero image srcset`);
+  ok(html.includes(`<h2>${S.rental_h2}</h2>`) && html.includes('class="rental"'), `${label}: rental car H2`);
+  if (lang === "es") {
+    ok(/<p class="ismael" ><img class="ismael__img"/.test(html), `${label}: Ismael line and face visible on ES`);
+    ok(text.includes("Publicidad de abogados") && text.includes("Abogado responsable: Robert Hindin"), `${label}: ES footer advertising`);
+  } else ok(/<p class="ismael" hidden>/.test(html), `${label}: Ismael line hidden on EN`);
+  // --- P2: the first screen is H1, tagline, the four trust bullets, then the call button. The photo and the long paragraph follow.
+  const hero = (html.match(/<div class="hero__copy">([\s\S]*?)<div class="hero__side">/) || [])[1] || "";
+  const at = s => hero.indexOf(s);
+  ok(at("<h1") >= 0 && at("<h1") < at('class="hero__tagline"') && at('class="hero__tagline"') < at('<ul class="checks">') && at('<ul class="checks">') < at('class="hero__cta"') && at('class="hero__cta"') < at('class="hero__photo"') && at('class="hero__photo"') < at('class="lead hero__sub"'), `${label}: hero order is H1, tagline, bullets, call button, then photo and paragraph`);
+  ok((hero.match(/<ul class="checks">([\s\S]*?)<\/ul>/) || ["", ""])[1].split("<li>").length - 1 >= 4, `${label}: four trust bullets`);
+  const cta = (hero.match(/<div class="hero__cta">([\s\S]*?)<\/div>/) || [])[1] || "";
+  ok(cta.includes(`<span class="btn__lab">${S.cta_call}</span><span class="btn__num">${PHONE}</span>`), `${label}: hero button keeps the number`);
+  ok(lang === "es" ? /consulta gratis/i.test(S.cta_call) : S.cta_call === "Call now — free consultation", `${label}: button says free consultation`);
+  ok(!/case review|revisi[oó]n de(l)? caso/i.test(text.replace(/24\/7 case review|24\/7 Case Review/g, "")), `${label}: "case review" wording left (the offer is a free consultation)`);
+  ok(!/personal injury/i.test(hero) && !/personal injury/i.test((html.match(/<title>[^<]*/) || [""])[0]), `${label}: no "personal injury" in the title or hero (no longer targeted)`);
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
   const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
   const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "";
-  const wantH1 = lang === "es" ? `Abogado de Accidentes de Auto en ${c.name}` : `${c.name} Car Accident Lawyers &amp; Attorneys`;
-  ok(h1 === wantH1, `${label}: H1 must be "${wantH1}" — got "${h1}"`);
-  const wantTitle = lang === "es" ? `Abogado de Accidentes de Auto en ${c.name} | Consulta Gratis 24/7 | Robert Hindin &amp; Associates`
-    : c.slug === "huntington-park" ? `${c.name} Car Accident Lawyer | Robert Hindin &amp; Associates` : `${c.name} Car Accident Lawyer | Free 24/7 Case Review | Robert Hindin &amp; Associates`;
-  ok(title === wantTitle, `${label}: title must be "${wantTitle}" — got "${title}"`);
-  ok(desc.startsWith(lang === "es" ? `Abogado de accidentes de auto en ${c.name}. No paga si no ganamos` : `${c.name} car accident lawyer. No fee unless we win`) && desc.includes(TR(lang)) && !/\(310\)/.test(desc), `${label}: meta description leads with the keyword and the offer, no phone`);
-  const low = strip(html).toLowerCase();
-  ok(lang === "es" ? low.includes("choque y fuga") : low.includes("hit and run"), `${label}: hit and run phrase`);
+  const tag = (html.match(/<p class="hero__tagline">([\s\S]*?)<\/p>/) || [])[1] || "";
+  ok(lang === "es" ? /consulta gratis/i.test(tag) : /free consultation, 24\/7\.$/i.test(tag) && /near you/i.test(tag), `${label}: tagline says ${lang === "es" ? "consulta gratis" : "near you + free consultation, 24/7"}`);
+  ok(!/\(310\)/.test(desc) && desc.includes(TR(lang)), `${label}: meta description has the total and no phone`);
+  ok(low.includes(lang === "es" ? "choque y fuga" : "hit and run"), `${label}: hit and run phrase`);
   ok(lang === "es" ? /cami[oó]n/.test(low) && /\bmoto\b/.test(low) && low.includes("bicicleta") && low.includes("peat") : low.includes("truck") && low.includes("motorcycle") && low.includes("pedestrian") && low.includes("bicycle"), `${label}: truck, motorcycle, pedestrian and bicycle coverage`);
-  // §7 keyword matrix: the ad group's core words in the title, the H1 and the first 150 words of body copy.
+  ok((html.match(/class="callband/g) || []).length >= 2 && html.includes('class="hero__cta"'), `${label}: hero CTA and two call bands`);
+  ok(!/\bTravis\b|\bAustin\b|\bTexas\b|, TX\b/.test(text), `${label}: Texas copy leaked in`);
   const f150 = first150(html).toLowerCase(), t = title.toLowerCase(), hh = h1.replace(/&amp;/g, "&").toLowerCase(), cn = c.name.toLowerCase();
-  if (lang === "en") {
-    ok(t.includes(`${cn} car accident lawyer`) && hh.includes(`${cn} car accident lawyers`) && hh.includes("attorneys"), `${label}: matrix — "${c.name} car accident lawyer" in title and H1`);
-    for (const k of [`${cn} car accident lawyer`, "car accident attorney", "auto accident", "personal injury lawyer"]) ok(f150.includes(k), `${label}: matrix — "${k}" in the first 150 words`);
-    if (c.slug === "los-angeles") for (const k of ["truck", "motorcycle", "pedestrian", "hit and run", "uber/lyft"]) ok(f150.includes(k), `${label}: matrix (core) — "${k}" in the first 150 words`);
+  if (kase) {
+    // --- P3: case-type pages ---
+    const want1 = kase[lang].b_h1;
+    ok(h1 === want1, `${label}: H1 must be "${want1}" — got "${h1}"`);
+    ok(title === kase[lang].meta_title.replace(/&/g, "&amp;"), `${label}: title`);
+    ok(html.includes(`data-case-type="${kase.case_type}"`) && (html.match(new RegExp(`<input type="hidden" name="case_type" value="${kase.case_type}">`, "g")) || []).length === 2, `${label}: case_type on the page and on both lead forms`);
+    ok(["truck", "rideshare", "hit_and_run"].includes(kase.case_type), `${label}: case_type value`);
+    const intro = section(html, "b-extra b-caseintro");
+    ok(html.indexOf('class="b-extra b-caseintro"') > html.indexOf('class="hero"') && html.indexOf('class="b-extra b-caseintro"') < html.indexOf('class="stats"'), `${label}: the case block opens the page, right under the hero`);
+    ok((intro.match(/<p/g) || []).length >= 3 && (intro.match(/<p/g) || []).length <= 4, `${label}: case block is 3–4 paragraphs`);
+    const it = strip(intro).toLowerCase();
+    const need = {
+      truck: lang === "es" ? ["empleador", "aseguradora de flotilla", "registros de horas", "datos del motor", "seis meses"] : ["employer", "fleet insurer", "hours-of-service logs", "engine data", "six months"],
+      rideshare: lang === "es" ? ["$1,000,000", "aplicación apagada", "esperando un viaje", "pasajero", "conductor de la aplicación", "otro carro"] : ["$1,000,000", "app is off", "waiting for a request", "passenger", "rideshare driver", "other car"],
+      hit_and_run: lang === "es" ? ["motorista sin seguro", "24 horas", "30 días", "nunca encuentran al conductor"] : ["uninsured motorist", "24 hours", "30 days", "never found"],
+    }[kase.case_type];
+    for (const k of need) ok(it.includes(k.toLowerCase()), `${label}: case block covers "${k}"`);
+    const kw = { truck: lang === "es" ? "accidentes de camión" : "truck accident lawyer", rideshare: lang === "es" ? "uber y lyft" : "uber and lyft accident", hit_and_run: lang === "es" ? "choque y fuga" : "hit and run accident lawyer" }[kase.case_type];
+    ok(t.includes(kw.split(" ")[0]) && f150.includes(kw), `${label}: "${kw}" in the first 150 words`);
+    ok(!html.includes('class="b-extra"'), `${label}: no city override sections on a case page`);
   } else {
-    ok(t.includes(`abogado de accidentes de auto en ${cn}`) && hh.includes(`abogado de accidentes de auto en ${cn}`), `${label}: matrix — keyword in title and H1`);
-    for (const k of [`abogado de accidentes en ${cn}`, "abogado de choque", `abogados de accidentes`]) ok(f150.includes(k), `${label}: matrix — "${k}" in the first 150 words`);
-    if (c.slug === "los-angeles") for (const k of ["abogado de accidente de carro", "los ángeles", "uber", "camión", "moto"]) ok(f150.includes(k), `${label}: matrix (core) — "${k}" in the first 150 words`);
+    // --- Quality Score spec (12 Oct 2026) and handoff P2 (8 Dec 2026) ---
+    if (O.meta_title) ok(title === O.meta_title.replace(/&/g, "&amp;"), `${label}: override title`);
+    if (O.b_hero_tagline) ok(tag === O.b_hero_tagline, `${label}: hero tagline override`);
+    for (const n of (O.areaServed || [])) ok(html.includes(`{"@type":"City","name":"${n}"}`) && text.includes(n), `${label}: serves ${n} (page copy and JSON-LD)`);
+    for (const x of (O.b_trust_more || [])) ok(html.includes(`<li>${x}</li>`), `${label}: hero bullet "${x}"`);
+    for (const sec of (O.b_sections || [])) for (const x of (sec.li || [])) ok(html.includes(`<li>${x}</li>`), `${label}: section item "${x.replace(/<[^>]+>/g, "").slice(0, 40)}…"`);
+    ok(!html.includes("data-case-type") && !html.includes('name="case_type"'), `${label}: no case_type on a city page`);
+    const wantH1 = lang === "es" ? `Abogado de Accidentes de Auto en ${c.name}` : `${c.name} Car Accident Lawyers &amp; Attorneys`;
+    ok(h1 === wantH1, `${label}: H1 must be "${wantH1}" — got "${h1}"`);
+    const wantTitle = lang === "es" ? `Abogado de Accidentes de Auto en ${c.name} | Consulta Gratis 24/7 | Robert Hindin &amp; Associates`
+      : c.slug === "huntington-park" ? `${c.name} Car Accident Lawyer | Robert Hindin &amp; Associates` : `${c.name} Car Accident Lawyer | Free Consultation 24/7 | Robert Hindin &amp; Associates`;
+    ok(title === wantTitle, `${label}: title must be "${wantTitle}" — got "${title}"`);
+    ok(desc.startsWith(lang === "es" ? `Abogado de accidentes de auto en ${c.name}. No paga si no ganamos` : `${c.name} car accident lawyer. No fee unless we win`), `${label}: meta description leads with the keyword and the offer`);
+    if (lang === "en") {
+      ok(t.includes(`${cn} car accident lawyer`) && hh.includes(`${cn} car accident lawyers`) && hh.includes("attorneys"), `${label}: matrix — "${c.name} car accident lawyer" in title and H1`);
+      for (const k of [`${cn} car accident lawyer`, "car accident attorney", "auto accident", "free consultation"]) ok(f150.includes(k), `${label}: matrix — "${k}" in the first 150 words`);
+      if (c.slug === "los-angeles") {
+        for (const k of ["truck", "motorcycle", "pedestrian", "hit and run", "uber/lyft", "near you"]) ok(f150.includes(k), `${label}: matrix (core) — "${k}" in the first 150 words`);
+        ok(tag === "Car accident lawyers near you in Los Angeles County. Free consultation, 24/7.", `${label}: P2 subhead, word for word`);
+        ok(title === "Los Angeles Car Accident Lawyer | Free Consultation 24/7 | Robert Hindin &amp; Associates", `${label}: P2 title, word for word`);
+        for (const [k, n] of [["lawyer", 5], ["auto accident", 3], ["car wreck", 2], ["car crash", 2]]) ok(low.split(k).length - 1 >= n, `${label}: "${k}" should appear at least ${n}x (keyword review, 30 Sep)`);
+      }
+    } else {
+      ok(t.includes(`abogado de accidentes de auto en ${cn}`) && hh.includes(`abogado de accidentes de auto en ${cn}`), `${label}: matrix — keyword in title and H1`);
+      for (const k of [`abogado de accidentes en ${cn}`, "abogado de choque", "consulta gratis"]) ok(f150.includes(k), `${label}: matrix — "${k}" in the first 150 words`);
+      if (c.slug === "los-angeles") for (const k of ["abogado de accidente de carro", "los ángeles", "uber", "camión", "moto", "abogados de accidentes"]) ok(f150.includes(k), `${label}: matrix (core) — "${k}" in the first 150 words`);
+    }
+    if (c.slug === "van-nuys" && lang === "en") {
+      for (const [k, n] of [["car accident lawyer", 4], ["near you", 2], ["next-day doctor", 2], ["rental car", 2]]) ok(low.split(k).length - 1 >= n, `${label}: "${k}" should appear at least ${n}x (keyword review, 30 Sep)`);
+      for (const n of ["Sherman Oaks", "North Hollywood", "Panorama City", "Encino", "Reseda", "Lake Balboa", "Sepulveda", "Van Nuys Boulevard", "405/101"]) ok(text.includes(n), `${label}: local detail "${n}"`);
+      ok(!/Los Angeles, CA open 24 hours/.test(text) && /Van Nuys, CA open 24 hours/.test(text), `${label}: headings must be about Van Nuys`);
+    }
   }
-  ok((html.match(/class="callband/g) || []).length >= 2, `${label}: needs at least two mid-page call bands`);
-  ok(html.includes('class="hero__cta"'), `${label}: hero call CTA`);
-  ok(!/\bTravis\b|\bAustin\b|\bTexas\b|, TX\b/.test(strip(html)), `${label}: Texas copy leaked in`);
 }
 
 console.log("Local proof (§3)");
 {
   const seen = new Map();
-  for (const c of cities) for (const lang of ["en", "es"]) for (const set of ["", "/attorneys"]) {
+  for (const c of cities) for (const lang of ["en", "es"]) for (const set of ["/attorneys"]) {
     const label = (lang === "es" ? "/es" : "") + set + `/${c.slug}/`;
     const html = read(label);
     const sec = section(html, "localproof"), d = (LP[c.slug] || {})[lang];
@@ -323,12 +399,15 @@ for (const lang of ["en", "es"]) {
 for (const lang of ["en", "es"]) {
   const pre = lang === "es" ? "/es" : "";
   const hub = read(pre + "/");
-  common(pre + "/", hub, lang, "/", "en", true, true);
+  // P5: the hub stays (the PPC team picks URLs from it) but is out of search.
+  common(pre + "/", hub, lang, "/", "en", false, true);
   ok(/class="city-grid"/.test(hub) && !/<form/.test(hub), "hub: grid, no form");
-  ok(hub.includes('id="cities"') && hub.includes('id="attorneys"') && hub.includes('id="pages"'), `${pre}/ hub: three sections`);
-  for (const c of cities) ok(hub.includes(`href="/attorneys/${c.slug}/"`) && hub.includes(`href="/es/attorneys/${c.slug}/"`), `${pre}/ hub: variant B links to ${c.name}`);
+  ok(!hub.includes('id="cities"') && hub.includes('id="attorneys"') && hub.includes('id="cases"') && hub.includes('id="pages"'), `${pre}/ hub: city, case-type and sitelink sections (set A gone)`);
+  for (const c of cities) ok(hub.includes(`href="/attorneys/${c.slug}/"`) && hub.includes(`href="/es/attorneys/${c.slug}/"`), `${pre}/ hub: links to ${c.name}`);
+  for (const k of CASES) ok(hub.includes(`href="/attorneys/${k.slug}/"`) && hub.includes(`href="/es/attorneys/${k.slug}/"`), `${pre}/ hub: links to ${k.slug}`);
   for (const e of SITELINKS) ok(hub.includes(`href="/${e.slug}/"`) && hub.includes(`href="/es/${e.slug}/"`), `${pre}/ hub: sitelink ${e.slug}`);
-  for (const c of cities) ok(hub.includes(`href="/${c.slug}/"`) && hub.includes(`href="/es/${c.slug}/"`), `${pre}/ hub: EN+ES links to ${c.name}`);
+  ok(!/href="(\/es)?\/(?!attorneys\/)(compton|van-nuys|los-angeles)\/"/.test(hub), `${pre}/ hub: no set A links`);
+  ok(!/\b14 (LA County )?cities|14 ciudades|same 14|mismas 14/i.test(strip(hub.replace(/<style>[\s\S]*?<\/style>/, ""))), `${pre}/ hub: stale "14 cities" copy`);
   const ty = read(pre + "/thank-you/");
   common(pre + "/thank-you/", ty, lang, "/thank-you/", "en", false, false);
   ok(/class="qual-form"/.test(ty) && ty.includes(`<input type="hidden" name="lang" value="${lang}">`), `${pre}/thank-you/: qualifying form`);
@@ -349,13 +428,15 @@ for (const lang of ["en", "es"]) {
 {
   const sm = fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8");
   const locs = (sm.match(/<loc>[^<]+<\/loc>/g) || []).length;
-  const expect = (cities.length * 2 + SITELINKS.length + 3) * 2;
+  const expect = (cities.length + CASES.length + SITELINKS.length + 2) * 2; // set B cities, case pages, sitelinks, privacy, terms; not the hub
+  ok(!sm.includes(`<loc>${BASE}/</loc>`) && !sm.includes(`<loc>${BASE}/es/</loc>`), "sitemap: the hub (noindex) must not be listed");
+  for (const c of cities) ok(sm.includes(`<loc>${BASE}/attorneys/${c.slug}/</loc>`) && !sm.includes(`<loc>${BASE}/${c.slug}/</loc>`), `sitemap: ${c.slug} listed at /attorneys/ only`);
   ok(locs === expect, `sitemap: expected ${expect} urls, got ${locs}`);
   ok(!/thank-you/.test(sm), "sitemap: thank-you must not be listed");
   ok((sm.match(/hreflang="x-default"/g) || []).length === locs, "sitemap: x-default on every url");
   ok(!/\?lang=/.test(sm), "sitemap: no query variants");
   const v = JSON.parse(fs.readFileSync(path.join(__dirname, "vercel.json"), "utf8"));
-  ok(Array.isArray(v.redirects) && v.redirects.length === 2, "vercel.json: ?lang redirects");
+  ok(Array.isArray(v.redirects) && v.redirects.length === 6, "vercel.json: 4 set A redirects + 2 ?lang redirects");
 }
 
 console.log("Measurement and single-source facts");
@@ -366,9 +447,13 @@ console.log("Measurement and single-source facts");
   ok(js.includes("_gcl_aw") && js.includes('qs.get("gclid")') && js.includes('"rha_gclid"'), "lander.js: gclid from URL, then _gcl_aw cookie, then session");
   ok(js.includes("keyword: KEYWORD") && js.includes('setAttribute("data-keyword"') && js.includes("language: LANG"), "lander.js: keyword + language on every event and the lead");
   ok(js.includes('classList.add("kb-open")'), "lander.js: sticky bar hides while typing");
+  ok(/setTimeout\(function \(\) \{\s*var a = document\.activeElement;[\s\S]{0,200}root\.classList\.remove\("kb-open"\)/.test(js), "lander.js: sticky bar returns only after focus has left the form (else it catches the submit click)");
+  ok(js.includes('var CASE_TYPE = root.getAttribute("data-case-type") || "";') && js.includes("if (CASE_TYPE) o.case_type = CASE_TYPE;"), "lander.js: case_type on every event from a case-type page");
+  ok(js.includes("if (CASE_TYPE) ev.case_type = CASE_TYPE;") && js.includes("case_type: CASE_TYPE,") && js.includes("kw: KW_TOKEN, case_type: CASE_TYPE }"), "lander.js: case_type on the lead, the pending lead_submit and the stored lead");
+  ok(js.includes('if (!CASE_TYPE && document.querySelector("form.qual-form"))'), "lander.js: only the thank-you page inherits case_type from the stored lead");
   // Every S.<key> lander.js reads must be inlined, and nothing else (the whole strings file was 27 KB per page).
   const used = [...new Set((js.match(/\bS\.([a-z0-9_]+)/g) || []).map(x => x.slice(2)))].sort();
-  for (const p of ["/compton/", "/es/attorneys/huntington-park/", "/thank-you/", "/es/reviews/"]) {
+  for (const p of ["/attorneys/compton/", "/es/attorneys/huntington-park/", "/attorneys/hit-and-run/", "/thank-you/", "/es/reviews/"]) {
     const S = JSON.parse(read(p).match(/window\.__RHA_S=(\{[\s\S]*?\});window\.__RHA_KW=/)[1]);
     ok(JSON.stringify(Object.keys(S).sort()) === JSON.stringify(used), `${p}: inline strings must be exactly what lander.js reads (${used.join(",")}) — got ${Object.keys(S).length} keys`);
   }
@@ -379,7 +464,7 @@ console.log("Measurement and single-source facts");
   // The review count lives in site.json only, so it can be bumped once a month without a find-and-replace.
   for (const f of ["strings/en.json", "strings/es.json", "strings/b.en.json", "strings/b.es.json", "strings/b.overrides.json", "sitelinks.json"])
     ok(!/\b144\b/.test(fs.readFileSync(path.join(__dirname, "src", f), "utf8")), `src/${f}: hard-coded review count (use {reviewCount})`);
-  for (const p of ["/compton/", "/es/compton/", "/attorneys/compton/", "/es/attorneys/compton/"]) {
+  for (const p of ["/attorneys/compton/", "/es/attorneys/compton/", "/attorneys/truck-accident/", "/es/attorneys/uber-lyft-accident/"]) {
     const html = read(p);
     ok(html.includes(`${site.reviewCount} `) && html.includes('class="chip__link"') && html.includes(`href="${site.googleReviewsUrl}"`), `${p}: "Read all reviews" link beside the 5.0 chip`);
     if (p.startsWith("/es/")) ok(/<p class="ismael" ><img class="ismael__img" src="\/assets\/img\/team\/ismael-noriega-96\.webp"/.test(html), `${p}: Ismael's face on the Spanish hero`);

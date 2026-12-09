@@ -1,0 +1,101 @@
+{
+  "_note": "Case-type pages on the set B template (handoff 8 Dec 2026, P3). Served at /attorneys/<slug>/ and /es/attorneys/<slug>/. The city is Los Angeles (local proof, footer, JSON-LD). case_type goes on the html element, the lead form and every dataLayer event. Legal points checked 9 Dec 2026: Cal. Ins. Code 11580.2(b) (hit and run: report within 24 hours, insurer within 30 days, physical contact) and Cal. Pub. Util. Code 5433 (rideshare coverage by app status).",
+  "cases": [
+    {
+      "slug": "truck-accident",
+      "case_type": "truck",
+      "en": {
+        "meta_title": "Los Angeles Truck Accident Lawyer | Free Consultation 24/7 | Robert Hindin & Associates",
+        "meta_desc": "Los Angeles truck accident lawyer. No fee unless we win, a real person answers 24/7 in English and Spanish, over {totalRecovered} recovered since 1975. Free consultation.",
+        "b_h1": "Los Angeles Truck Accident Lawyers",
+        "b_hero_tagline": "Truck accident lawyers near you in Los Angeles County. Free consultation, 24/7.",
+        "b_hero_sub": "Semi truck, big rig, delivery van or city bus: the trucking company's insurer is already working to pay you less. A Los Angeles truck accident attorney at Robert Hindin &amp; Associates takes those calls instead. Injured people only since 1975, never an insurance company. Free consultation. No fees unless we win.",
+        "h2": "Truck and commercial vehicle accidents in Los Angeles",
+        "p": [
+          "A big rig on the 710, a delivery van on a surface street, a city bus pulling away from the curb. When the vehicle that hit you belongs to a company, you are not dealing with one driver and one insurance policy. There is usually an employer and a fleet insurer, and often a trucking or leasing company behind them, each with its own lawyers and its own reason to blame someone else.",
+          "Their investigators move within hours. The evidence that decides truck cases sits with the company: the driver's hours-of-service logs, the electronic logging device, the truck's engine data, dispatch and maintenance records, and dash camera video. Some of it can be overwritten or thrown away if no one asks for it in time. We send preservation demands right away, then look at whether the driver was over hours, the load was badly secured or the truck was poorly maintained.",
+          "We identify every policy, including the employer's. A commercial truck often carries far more coverage than a passenger car, and when the driver was working at the time of the crash, the company that employed or hired them can be responsible too. That matters most when the injuries are serious, because a single personal auto policy rarely covers a long recovery.",
+          "If the vehicle belonged to a city, the county, Metro or another public agency, the deadline is much shorter. A government claim generally has to be filed within six months of the crash, before any lawsuit can be filed. Miss it and the case can end before it starts. Call as soon as you can and we will tell you which deadline applies to you."
+        ]
+      },
+      "es": {
+        "meta_title": "Abogado de Accidentes de Camión en Los Angeles | Consulta Gratis 24/7 | Robert Hindin & Associates",
+        "meta_desc": "Abogado de accidentes de camión en Los Angeles. No paga si no ganamos, una persona de verdad contesta 24/7 en español e inglés, más de {totalRecovered} recuperados desde 1975. Consulta gratis.",
+        "b_h1": "Abogados de Accidentes de Camión en Los Angeles",
+        "b_hero_tagline": "Abogados de accidentes de camión cerca de usted en el condado de Los Ángeles. Consulta gratis, 24/7.",
+        "b_hero_sub": "Tráiler, camión de carga, camioneta de reparto o autobús: la aseguradora de la compañía ya está trabajando para pagarle menos. Un abogado de accidentes de camión de Robert Hindin &amp; Associates atiende esas llamadas por usted. Solo lesionados desde 1975, nunca una aseguradora. Consulta gratis. No paga si no ganamos.",
+        "h2": "Accidentes de camión y vehículos comerciales en Los Ángeles",
+        "p": [
+          "Un tráiler en la 710, una camioneta de reparto en una calle, un autobús que sale de la parada. Cuando el vehículo que lo chocó es de una compañía, usted no está tratando con un solo conductor y una sola póliza. Normalmente hay un empleador y una aseguradora de flotilla, y muchas veces una compañía de transporte o de arrendamiento, cada una con sus propios abogados y con razones para culpar a otro.",
+          "Sus investigadores se mueven en horas. La evidencia que decide estos casos la tiene la compañía: los registros de horas del conductor, el dispositivo electrónico de registro (ELD), los datos del motor, los registros de despacho y de mantenimiento, y el video de la cámara del tablero. Parte de eso se puede borrar o desechar si nadie lo pide a tiempo. Enviamos cartas de preservación de inmediato y revisamos si el conductor se pasó de horas, si la carga iba mal asegurada o si el camión tenía mal mantenimiento.",
+          "Identificamos cada póliza, incluida la del empleador. Un camión comercial muchas veces tiene mucha más cobertura que un carro particular, y cuando el conductor estaba trabajando al momento del choque, la compañía que lo empleó o lo contrató también puede ser responsable. Eso importa más cuando las lesiones son graves, porque una sola póliza de auto personal casi nunca cubre una recuperación larga.",
+          "Si el vehículo era de una ciudad, del condado, de Metro o de otra agencia pública, el plazo es mucho más corto. Por lo general hay que presentar un reclamo ante el gobierno dentro de seis meses del choque, antes de poder demandar. Si se pasa ese plazo, el caso puede terminar antes de empezar. Llámenos lo antes posible y le decimos qué plazo aplica en su caso."
+        ]
+      }
+    },
+    {
+      "slug": "uber-lyft-accident",
+      "case_type": "rideshare",
+      "en": {
+        "meta_title": "Los Angeles Uber & Lyft Accident Lawyer | Free Consultation 24/7 | Robert Hindin & Associates",
+        "meta_desc": "Los Angeles Uber and Lyft accident lawyer. No fee unless we win, a real person answers 24/7 in English and Spanish, over {totalRecovered} recovered since 1975. Free consultation.",
+        "b_h1": "Los Angeles Uber &amp; Lyft Accident Lawyers",
+        "b_hero_tagline": "Uber and Lyft accident lawyers near you in Los Angeles County. Free consultation, 24/7.",
+        "b_hero_sub": "Passenger, rideshare driver or in the other car: the rideshare insurer is already working to pay you less. A Los Angeles Uber and Lyft accident attorney at Robert Hindin &amp; Associates takes those calls instead. Injured people only since 1975, never an insurance company. Free consultation. No fees unless we win.",
+        "h2": "Uber and Lyft accident claims in Los Angeles",
+        "p": [
+          "Uber and Lyft carry up to $1,000,000 in liability coverage, but only when the app was in the right state at the moment of impact. Which policy pays depends on what the driver's app was doing: off, on and waiting for a ride request, or on a trip, with a passenger aboard or on the way to pick one up.",
+          "In California, when the app is off, only the driver's own auto insurance applies. When the app is on and the driver is waiting for a request, the rideshare company's coverage applies at the lower amounts state law sets for that period. From the moment the driver accepts a ride until the passenger gets out, the $1,000,000 policy applies.",
+          "Who you were in the crash changes the claim. A passenger is almost never at fault and can usually claim against whichever driver caused it, and against the $1,000,000 policy while the trip was active. A rideshare driver who is hurt may have claims against the other driver and, depending on app status, the company's coverage or their own. If you were in the other car, on a bike or on foot, the first question is whether the rideshare driver was logged in.",
+          "The app records that prove which period applied belong to Uber or Lyft, not to you. Screenshots of the trip receipt help, so take them now. We send a preservation demand for the trip data, identify every policy that could apply, and deal with the rideshare insurer so you are not giving a recorded statement to the company whose job is to pay you less."
+        ]
+      },
+      "es": {
+        "meta_title": "Abogado de Accidentes de Uber y Lyft en Los Angeles | Consulta Gratis 24/7 | Robert Hindin & Associates",
+        "meta_desc": "Abogado de accidentes de Uber y Lyft en Los Angeles. No paga si no ganamos, una persona de verdad contesta 24/7 en español e inglés, más de {totalRecovered} recuperados desde 1975. Consulta gratis.",
+        "b_h1": "Abogados de Accidentes de Uber y Lyft en Los Angeles",
+        "b_hero_tagline": "Abogados de accidentes de Uber y Lyft cerca de usted en el condado de Los Ángeles. Consulta gratis, 24/7.",
+        "b_hero_sub": "Pasajero, conductor de la aplicación o en el otro carro: la aseguradora de la compañía ya está trabajando para pagarle menos. Un abogado de accidentes de Uber y Lyft de Robert Hindin &amp; Associates atiende esas llamadas por usted. Solo lesionados desde 1975, nunca una aseguradora. Consulta gratis. No paga si no ganamos.",
+        "h2": "Reclamos por accidentes de Uber y Lyft en Los Ángeles",
+        "p": [
+          "Uber y Lyft tienen hasta $1,000,000 de cobertura de responsabilidad, pero solo cuando la aplicación estaba en el estado correcto al momento del choque. Qué póliza paga depende de lo que hacía la aplicación del conductor: apagada, encendida esperando un viaje, o en un viaje, con pasajero o en camino a recogerlo.",
+          "En California, con la aplicación apagada solo aplica el seguro personal del conductor. Con la aplicación encendida y esperando un viaje, aplica la cobertura de la compañía en los montos más bajos que fija la ley estatal para ese periodo. Desde que el conductor acepta el viaje hasta que el pasajero se baja, aplica la póliza de $1,000,000.",
+          "Su papel en el choque cambia el reclamo. Un pasajero casi nunca tiene la culpa y normalmente puede reclamar contra el conductor que causó el choque, y contra la póliza de $1,000,000 mientras el viaje estaba activo. Un conductor de la aplicación que sale lesionado puede tener reclamos contra el otro conductor y, según el estado de la aplicación, contra la cobertura de la compañía o su propia póliza. Si usted iba en el otro carro, en bicicleta o a pie, la primera pregunta es si el conductor tenía la aplicación encendida.",
+          "Los registros que prueban qué periodo aplicaba los tiene Uber o Lyft, no usted. Las capturas de pantalla del recibo del viaje ayudan, así que tómelas ahora. Enviamos una carta de preservación para los datos del viaje, identificamos cada póliza que podría aplicar y tratamos con la aseguradora de la compañía para que usted no le dé una declaración grabada a quien quiere pagarle menos."
+        ]
+      }
+    },
+    {
+      "slug": "hit-and-run",
+      "case_type": "hit_and_run",
+      "en": {
+        "meta_title": "Los Angeles Hit and Run Accident Lawyer | Free Consultation 24/7 | Robert Hindin & Associates",
+        "meta_desc": "Los Angeles hit and run accident lawyer. No fee unless we win, a real person answers 24/7 in English and Spanish, over {totalRecovered} recovered since 1975. Free consultation.",
+        "b_h1": "Los Angeles Hit and Run Accident Lawyers",
+        "b_hero_tagline": "Hit and run accident lawyers near you in Los Angeles County. Free consultation, 24/7.",
+        "b_hero_sub": "The other driver fled. That does not mean no one pays. A Los Angeles hit and run attorney at Robert Hindin &amp; Associates works the police report, the video and your own uninsured motorist coverage while the search goes on. Injured people only since 1975, never an insurance company. Free consultation. No fees unless we win.",
+        "h2": "Hit and run accidents in Los Angeles",
+        "p": [
+          "A driver who hits you and leaves has committed a crime, but the criminal case will not pay your medical bills. What usually does is your own uninsured motorist coverage. In California, a hit and run driver who cannot be identified is treated as uninsured, so if your auto policy has uninsured motorist (UM) coverage, it can pay for your injuries even if the driver is never found.",
+          "Report it fast. For a hit and run to qualify under California's uninsured motorist law, it has to be reported to the police, the sheriff or the CHP within 24 hours, and a claim has to be filed with your insurer within 30 days. The other vehicle generally must have made physical contact with you or your car. If you could not report it in time, call us anyway.",
+          "Then the search. Many hit and run drivers are found through video: intersection and traffic cameras, store and gas station cameras, doorbell cameras, a bus's onboard cameras. Most of that footage is overwritten within days. We send preservation letters right away, look for cameras near the scene, and follow up with the investigating officers so your case does not sit in a pile.",
+          "If the driver is never found, your claim goes forward against your own policy through uninsured motorist coverage, and your insurer has to treat you fairly. If you were walking or on a bike, your household's auto policy may still cover you. If the driver is found, we go after their insurance as well. Either way, the adjuster is not on your side, even when it is your own company."
+        ]
+      },
+      "es": {
+        "meta_title": "Abogado de Choque y Fuga en Los Angeles | Consulta Gratis 24/7 | Robert Hindin & Associates",
+        "meta_desc": "Abogado de choque y fuga en Los Angeles. No paga si no ganamos, una persona de verdad contesta 24/7 en español e inglés, más de {totalRecovered} recuperados desde 1975. Consulta gratis.",
+        "b_h1": "Abogados de Accidentes de Choque y Fuga en Los Angeles",
+        "b_hero_tagline": "Abogados de choque y fuga cerca de usted en el condado de Los Ángeles. Consulta gratis, 24/7.",
+        "b_hero_sub": "El otro conductor huyó. Eso no quiere decir que nadie paga. Un abogado de choque y fuga de Robert Hindin &amp; Associates trabaja el reporte de la policía, el video y su propia cobertura de motorista sin seguro mientras sigue la búsqueda. Solo lesionados desde 1975, nunca una aseguradora. Consulta gratis. No paga si no ganamos.",
+        "h2": "Accidentes de choque y fuga en Los Ángeles",
+        "p": [
+          "Un conductor que lo choca y se va comete un delito, pero el caso penal no le va a pagar sus cuentas médicas. Lo que normalmente paga es su propia cobertura de motorista sin seguro (uninsured motorist, o UM). En California, un conductor que huye y no se puede identificar se trata como un conductor sin seguro, así que si su póliza de auto tiene cobertura UM, puede pagar sus lesiones aunque nunca encuentren al conductor.",
+          "Repórtelo rápido. Para que un choque y fuga califique bajo la ley de California sobre motoristas sin seguro, se tiene que reportar a la policía, al sheriff o a la CHP dentro de 24 horas, y hay que presentar el reclamo con su aseguradora dentro de 30 días. Por lo general, el otro vehículo tiene que haber hecho contacto físico con usted o con su carro. Si no pudo reportarlo a tiempo, llámenos de todos modos.",
+          "Después, la búsqueda. Muchos conductores que huyen se encuentran por video: cámaras de intersección y de tráfico, cámaras de tiendas y gasolineras, cámaras de timbre, las cámaras de un autobús. La mayor parte de ese video se borra en días. Enviamos cartas de preservación de inmediato, buscamos cámaras cerca del lugar y damos seguimiento con los agentes que investigan para que su caso no se quede en una pila.",
+          "Si nunca encuentran al conductor, su reclamo sigue contra su propia póliza por la cobertura de motorista sin seguro, y su aseguradora tiene la obligación de tratarlo de forma justa. Si usted iba caminando o en bicicleta, la póliza de auto de su hogar todavía puede cubrirlo. Si encuentran al conductor, también reclamamos contra su seguro. En cualquier caso, el ajustador no está de su lado, aunque sea de su propia compañía."
+        ]
+      }
+    }
+  ]
+}
