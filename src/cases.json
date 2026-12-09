@@ -1,5 +1,5 @@
 {
-  "_note": "Case-type pages on the set B template (handoff 8 Dec 2026, P3). Served at /attorneys/<slug>/ and /es/attorneys/<slug>/. The city is Los Angeles (local proof, footer, JSON-LD). case_type goes on the html element, the lead form and every dataLayer event. Legal points checked 9 Dec 2026: Cal. Ins. Code 11580.2(b) (hit and run: report within 24 hours, insurer within 30 days, physical contact) and Cal. Pub. Util. Code 5433 (rideshare coverage by app status).",
+  "_note": "Case-type pages on the set B template (handoff 8 Dec 2026, P3). Served at /attorneys/<slug>/ and /es/attorneys/<slug>/. The city is Los Angeles (local proof, footer, JSON-LD). An entry with an off field is kept for later but not built. case_type goes on the html element, the lead form and every dataLayer event. Legal points checked 9 Dec 2026: Cal. Ins. Code 11580.2(b) (hit and run: report within 24 hours, insurer within 30 days, physical contact) and Cal. Pub. Util. Code 5433 (rideshare coverage by app status).",
   "cases": [
     {
       "slug": "truck-accident",
@@ -68,6 +68,7 @@
     {
       "slug": "hit-and-run",
       "case_type": "hit_and_run",
+      "off": "The firm takes hit and run cases at low priority (9 Dec 2026), so there is no paid page for them. Not built; the URL 301s to /attorneys/los-angeles/ (vercel.json). Delete this line to bring the page back.",
       "en": {
         "meta_title": "Los Angeles Hit and Run Accident Lawyer | Free Consultation 24/7 | Robert Hindin & Associates",
         "meta_desc": "Los Angeles hit and run accident lawyer. No fee unless we win, a real person answers 24/7 in English and Spanish, over {totalRecovered} recovered since 1975. Free consultation.",

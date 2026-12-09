@@ -29,6 +29,16 @@
   ],
   "redirects": [
     {
+      "source": "/attorneys/hit-and-run",
+      "destination": "/attorneys/los-angeles/",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/attorneys/hit-and-run",
+      "destination": "/es/attorneys/los-angeles/",
+      "statusCode": 301
+    },
+    {
       "source": "/:city(compton|huntington-park|van-nuys|pomona|palmdale|hawthorne|downey|inglewood|paramount|baldwin-park|bellflower|lynwood|norwalk|pico-rivera|los-angeles)",
       "has": [
         {

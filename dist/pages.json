@@ -181,13 +181,6 @@
     "city": "uber-lyft-accident"
   },
   {
-    "path": "/attorneys/hit-and-run/",
-    "url": "https://results.rhapilaw.com/attorneys/hit-and-run/",
-    "lang": "en",
-    "kind": "case",
-    "city": "hit-and-run"
-  },
-  {
     "path": "/no-fee-unless-we-win/",
     "url": "https://results.rhapilaw.com/no-fee-unless-we-win/",
     "lang": "en",
@@ -421,13 +414,6 @@
     "lang": "es",
     "kind": "case",
     "city": "uber-lyft-accident"
-  },
-  {
-    "path": "/es/attorneys/hit-and-run/",
-    "url": "https://results.rhapilaw.com/es/attorneys/hit-and-run/",
-    "lang": "es",
-    "kind": "case",
-    "city": "hit-and-run"
   },
   {
     "path": "/es/no-fee-unless-we-win/",

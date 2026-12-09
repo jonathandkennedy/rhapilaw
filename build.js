@@ -24,7 +24,8 @@ const REVIEWS = JSON.parse(fs.readFileSync(path.join(SRC, "reviews.json"), "utf8
 const BOVR = JSON.parse(fs.readFileSync(path.join(SRC, "strings/b.overrides.json"), "utf8"));
 const SITELINKS = JSON.parse(fs.readFileSync(path.join(SRC, "sitelinks.json"), "utf8"));
 const LOCALPROOF = JSON.parse(fs.readFileSync(path.join(SRC, "localproof.json"), "utf8"));
-const CASES = JSON.parse(fs.readFileSync(path.join(SRC, "cases.json"), "utf8")).cases;
+/** Case-type pages. An entry with "off" is kept in the file but not built (see its note). */
+const CASES = JSON.parse(fs.readFileSync(path.join(SRC, "cases.json"), "utf8")).cases.filter(k => !k.off);
 const BSTR = {
   en: JSON.parse(fs.readFileSync(path.join(SRC, "strings/b.en.json"), "utf8")),
   es: JSON.parse(fs.readFileSync(path.join(SRC, "strings/b.es.json"), "utf8")),

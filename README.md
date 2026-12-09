@@ -1,6 +1,6 @@
 # Robert Hindin & Associates — city landers
 
-Car-accident landing pages for 22 LA County cities plus Los Angeles, and three case-type pages (truck, Uber/Lyft, hit and run), English and Spanish, one template, zero dependencies.
+Car-accident landing pages for 22 LA County cities plus Los Angeles, and two case-type pages (truck, Uber/Lyft), English and Spanish, one template, zero dependencies.
 Same system as the Goldberg hub. Not their copy, not their leaks.
 
 ## Locked in
@@ -18,7 +18,7 @@ Same system as the Goldberg hub. Not their copy, not their leaks.
 
 ## Pages
 
-Every page exists twice: English at `/<path>/`, Spanish at `/es/<path>/`. Pre-rendered, no runtime language swapping. Each carries a self-canonical plus `hreflang` en / es / x-default, and the sitemap repeats the triplet. 68 indexable pages.
+Every page exists twice: English at `/<path>/`, Spanish at `/es/<path>/`. Pre-rendered, no runtime language swapping. Each carries a self-canonical plus `hreflang` en / es / x-default, and the sitemap repeats the triplet. 66 indexable pages.
 
 **City landers** (`/attorneys/<city>/`, 23 × 2 languages): the 14 original cities, Los Angeles, and since 8 Dec Santa Clarita, Santa Monica, Burbank, Encino, Sherman Oaks, Beverly Hills, Whittier and Diamond Bar. One template (`src/variant-b.html`), client-specified heading structure, in this fixed order:
 
@@ -40,7 +40,7 @@ Every page exists twice: English at `/<path>/`, Spanish at `/es/<path>/`. Pre-re
 
 `qa.js` asserts that exact sequence on every lander and fails the build on any drift. Reviews sit below the last H2. Each lander carries two lead forms (hero and bottom) and uses the thank-you page at `/attorneys/thank-you/`.
 
-**Case-type pages** (`/attorneys/truck-accident/`, `/attorneys/uber-lyft-accident/`, `/attorneys/hit-and-run/`, × 2 languages), from `src/cases.json`. Same template and city (Los Angeles), with their own title, H1, tagline and hero paragraph, and a four-paragraph case block that opens the page right under the hero (its H2 comes before the local-proof H2). `<html data-case-type>` and a hidden `case_type` field carry `truck`, `rideshare` or `hit_and_run`.
+**Case-type pages** (`/attorneys/truck-accident/`, `/attorneys/uber-lyft-accident/`, × 2 languages), from `src/cases.json`. Same template and city (Los Angeles), with their own title, H1, tagline and hero paragraph, and a four-paragraph case block that opens the page right under the hero (its H2 comes before the local-proof H2). `<html data-case-type>` and a hidden `case_type` field carry `truck` or `rideshare`. **No hit-and-run page:** the firm takes hit and run at very low priority (9 Dec 2026). Its entry stays in `cases.json` with an `off` note, so it is not built, and `/attorneys/hit-and-run/` and `/es/attorneys/hit-and-run/` 301 to the Los Angeles page. Delete the `off` line and the two redirects to bring it back.
 
 **Set A is retired** (8 Dec 2026). The old `/<city>/` and `/es/<city>/` URLs for the 15 original cities return a **301** to `/attorneys/<city>/` (`vercel.json`); Vercel passes the query string through, so `gclid`, `gbraid`, `wbraid`, UTM and `kw` survive. `?lang=` on an old URL goes to the right language in one hop. `qa.js` evaluates the redirect rules for every old URL and fails if one is missing, not a 301, or sets its own query.
 
@@ -90,7 +90,7 @@ Done from "lander fixes for Google Ads Quality Score" (8 Dec). `qa.js` checks ea
 |---|---|
 | P1 | Set B is the only page set. Set A no longer builds; its URLs 301 to `/attorneys/` with the query string intact. The set A FAQ (all five), "What happens when you call" and the adjuster-tactics block now sit on every lander, below "Why turn to…". Footer city links on every page point at `/attorneys/` |
 | P2 | First screen at 390 × 844 is H1, tagline, the four trust bullets and the call button; the photo and the long paragraph moved below the button (all breakpoints). Los Angeles subhead and title as specified. English call button "Call now — free consultation" (number kept), header and sticky "Free consultation", set B titles "… \| Free Consultation 24/7 \| …", and "free case review" replaced with "free consultation" across the English copy (the `/24-7-case-review/` sitelink keeps its name). Default tagline "Auto accident lawyers near you in {City}. Free consultation, 24/7." |
-| P3 | Truck, Uber/Lyft and hit-and-run pages, EN and ES. `case_type` on every `dataLayer` event, the lead, the pending `lead_submit` and the thank-you page's events. Legal points checked against the code: Ins. Code § 11580.2(b) (report a hit and run within 24 hours, insurer within 30 days, physical contact) and Pub. Util. Code § 5433 (rideshare coverage by app status) |
+| P3 | Truck and Uber/Lyft pages, EN and ES (a hit-and-run page was built, then switched off on 9 Dec because the firm treats those cases as very low priority; its URL 301s to Los Angeles and hit and run left the LA hero list). `case_type` on every `dataLayer` event, the lead, the pending `lead_submit` and the thank-you page's events. Legal points checked against the code: Ins. Code § 11580.2(b) (report a hit and run within 24 hours, insurer within 30 days, physical contact) and Pub. Util. Code § 5433 (rideshare coverage by app status) |
 | P4 | Eight new city landers. Every local fact was checked on the agency's, city's or hospital's own site on 8–9 Dec; sources are listed below |
 | P5 | Header logo goes to `#top`; footer "All cities", the sitelink "See all city pages" link and the legal/thank-you sticky hub link are gone; hub `noindex, nofollow` and out of the sitemap. QA fails any page (other than the hub) with a link to `/` or `/es/` |
 | P6 | Confirmed: the "Website" field is the honeypot (`.hp` off-screen at every breakpoint, `aria-hidden="true"`, `tabindex="-1"`, `autocomplete="off"`). QA now checks the markup, that no media query restyles it, and that each form has exactly two visible fields |
@@ -108,7 +108,7 @@ Also fixed while testing: the sticky call bar came back on `focusout`, which wit
 | `/es/attorneys/los-angeles/` before | 192 | 307 | 876 | 1138 ✗ |
 | `/es/attorneys/los-angeles/` after | 192 | 307 | 453 | 715 ✓ |
 
-All 16 new city pages and all six case pages pass the same check (the tallest is `/es/attorneys/hit-and-run/` at 724 px, because of the Ismael callout).
+All 16 new city pages and all four case pages pass the same check.
 
 **Lighthouse, mobile, simulated throttling, 3 runs each** (local build, third-party tags blocked in the sandbox as before; take the live PageSpeed Insights numbers after deploy as the real baseline):
 
@@ -234,7 +234,7 @@ Calls are the primary conversion on every page; the form is the fallback for peo
 
 ## Tracking
 
-Every lander carries `data-variant="b"` on `<html>`, a hidden `variant` field on both forms, and `variant` on every `dataLayer` / GA4 event (set A is retired, so the A/B split is over; the field stays so old reports keep working). Case-type pages add `case_type` (`truck`, `rideshare`, `hit_and_run`) to every event and to the lead; register it as an event-scoped custom dimension in GA4 to report on it.
+Every lander carries `data-variant="b"` on `<html>`, a hidden `variant` field on both forms, and `variant` on every `dataLayer` / GA4 event (set A is retired, so the A/B split is over; the field stays so old reports keep working). Case-type pages add `case_type` (`truck`, `rideshare`) to every event and to the lead; register it as an event-scoped custom dimension in GA4 to report on it.
 
 ## Build
 
@@ -253,7 +253,7 @@ src/
   site.json          phone, office, base URL, form endpoint, GTM id, index flag
   keywords.json      ?kw= allowlist, EN+ES
   cities.json        22 cities + LA default: slug, default language, serve/local lines EN+ES
-  cases.json         the three case-type pages: slug, case_type, EN+ES title, H1, hero copy, case block
+  cases.json         the case-type pages (an entry with `off` is not built): slug, case_type, EN+ES title, H1, hero copy, case block
   localproof.json    per-city local proof EN+ES: crash hotspots, who takes the report, nearest ERs, why it matters
   strings/en.json    English copy (§6)
   strings/es.json    Spanish master copy (§7). Not a translation. Same keys 1:1.
@@ -281,7 +281,7 @@ Path decides language. `build.js` renders every template once per language; the 
 ```json
 { "name", "phone" (10 digits), "phone_display", "lang", "city", "city_slug",
   "practice": "car", "page", "source" (UTM/gclid/referrer JSON), "kw", "keyword", "gclid", "variant",
-  "case_type" ("truck" / "rideshare" / "hit_and_run" on case pages, else ""), "submitted_at", "tcpa",
+  "case_type" ("truck" / "rideshare" on case pages, else ""), "submitted_at", "tcpa",
   "_subject": "New lead: Compton (ES, rear-end) — <name>" }
 ```
 

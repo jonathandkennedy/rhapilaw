@@ -14,7 +14,8 @@ const BEN = JSON.parse(fs.readFileSync(path.join(__dirname, "src/strings/b.en.js
 const BOVR = JSON.parse(fs.readFileSync(path.join(__dirname, "src/strings/b.overrides.json"), "utf8"));
 const BES = JSON.parse(fs.readFileSync(path.join(__dirname, "src/strings/b.es.json"), "utf8"));
 const LP = JSON.parse(fs.readFileSync(path.join(__dirname, "src/localproof.json"), "utf8"));
-const CASES = JSON.parse(fs.readFileSync(path.join(__dirname, "src/cases.json"), "utf8")).cases;
+const ALL_CASES = JSON.parse(fs.readFileSync(path.join(__dirname, "src/cases.json"), "utf8")).cases;
+const CASES = ALL_CASES.filter(k => !k.off), CASES_OFF = ALL_CASES.filter(k => k.off);
 const TR = lang => site.totalRecovered[lang];
 const words = t => t.trim().split(/\s+/).filter(Boolean);
 /** Visible text of <main>, for the "first 150 words" keyword checks. */
@@ -196,7 +197,14 @@ console.log("Set A retired (handoff 8 Dec 2026, P1)");
     }
   }
   for (const r of R) ok(!/[?]/.test(r.destination), `vercel.json: ${r.source} destination must not set its own query (Vercel then passes the visitor's gclid/UTM/kw through)`);
-  ok(!R.some(r => /attorneys/.test(r.source)), "vercel.json: nothing may redirect away from /attorneys/");
+  // The only /attorneys/ URLs allowed to redirect are switched-off case pages, and they go to the Los Angeles lander.
+  const offSlugs = CASES_OFF.map(k => k.slug);
+  ok(R.filter(r => /attorneys/.test(r.source)).every(r => offSlugs.some(s => r.source.endsWith(`/attorneys/${s}`))), "vercel.json: only switched-off case pages may redirect away from /attorneys/");
+  for (const k of CASES_OFF) for (const pre of ["", "/es"]) {
+    ok(!fs.existsSync(path.join(DIST, pre.slice(1), "attorneys", k.slug, "index.html")), `${pre}/attorneys/${k.slug}/: switched off, must not be built`);
+    const r = resolve(`${pre}/attorneys/${k.slug}/`, {});
+    ok(r && r.to === `${pre}/attorneys/los-angeles/` && r.status === 301, `${pre}/attorneys/${k.slug}/: must 301 to ${pre}/attorneys/los-angeles/ — got ${r ? r.status + " " + r.to : "none"}`);
+  }
   ok(!fs.existsSync(path.join(__dirname, "src/template.html")), "src/template.html (set A) is retired");
 }
 
@@ -311,7 +319,7 @@ for (const { c, slug, kase } of BPAGES) for (const lang of ["en", "es"]) {
       ok(t.includes(`${cn} car accident lawyer`) && hh.includes(`${cn} car accident lawyers`) && hh.includes("attorneys"), `${label}: matrix — "${c.name} car accident lawyer" in title and H1`);
       for (const k of [`${cn} car accident lawyer`, "car accident attorney", "auto accident", "free consultation"]) ok(f150.includes(k), `${label}: matrix — "${k}" in the first 150 words`);
       if (c.slug === "los-angeles") {
-        for (const k of ["truck", "motorcycle", "pedestrian", "hit and run", "uber/lyft", "near you"]) ok(f150.includes(k), `${label}: matrix (core) — "${k}" in the first 150 words`);
+        for (const k of ["truck", "motorcycle", "pedestrian", "uber/lyft", "near you"]) ok(f150.includes(k), `${label}: matrix (core) — "${k}" in the first 150 words`);
         ok(tag === "Car accident lawyers near you in Los Angeles County. Free consultation, 24/7.", `${label}: P2 subhead, word for word`);
         ok(title === "Los Angeles Car Accident Lawyer | Free Consultation 24/7 | Robert Hindin &amp; Associates", `${label}: P2 title, word for word`);
         for (const [k, n] of [["lawyer", 5], ["auto accident", 3], ["car wreck", 2], ["car crash", 2]]) ok(low.split(k).length - 1 >= n, `${label}: "${k}" should appear at least ${n}x (keyword review, 30 Sep)`);
@@ -436,7 +444,7 @@ for (const lang of ["en", "es"]) {
   ok((sm.match(/hreflang="x-default"/g) || []).length === locs, "sitemap: x-default on every url");
   ok(!/\?lang=/.test(sm), "sitemap: no query variants");
   const v = JSON.parse(fs.readFileSync(path.join(__dirname, "vercel.json"), "utf8"));
-  ok(Array.isArray(v.redirects) && v.redirects.length === 6, "vercel.json: 4 set A redirects + 2 ?lang redirects");
+  ok(Array.isArray(v.redirects) && v.redirects.length === 6 + CASES_OFF.length * 2, "vercel.json: 4 set A redirects, 2 per switched-off case page, 2 ?lang redirects");
 }
 
 console.log("Measurement and single-source facts");
@@ -453,7 +461,7 @@ console.log("Measurement and single-source facts");
   ok(js.includes('if (!CASE_TYPE && document.querySelector("form.qual-form"))'), "lander.js: only the thank-you page inherits case_type from the stored lead");
   // Every S.<key> lander.js reads must be inlined, and nothing else (the whole strings file was 27 KB per page).
   const used = [...new Set((js.match(/\bS\.([a-z0-9_]+)/g) || []).map(x => x.slice(2)))].sort();
-  for (const p of ["/attorneys/compton/", "/es/attorneys/huntington-park/", "/attorneys/hit-and-run/", "/thank-you/", "/es/reviews/"]) {
+  for (const p of ["/attorneys/compton/", "/es/attorneys/huntington-park/", "/attorneys/uber-lyft-accident/", "/thank-you/", "/es/reviews/"]) {
     const S = JSON.parse(read(p).match(/window\.__RHA_S=(\{[\s\S]*?\});window\.__RHA_KW=/)[1]);
     ok(JSON.stringify(Object.keys(S).sort()) === JSON.stringify(used), `${p}: inline strings must be exactly what lander.js reads (${used.join(",")}) — got ${Object.keys(S).length} keys`);
   }
