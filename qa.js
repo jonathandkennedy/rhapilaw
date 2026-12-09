@@ -167,43 +167,74 @@ console.log("Set A retired (handoff 8 Dec 2026, P1)");
   const LEGACY = ["compton", "huntington-park", "van-nuys", "pomona", "palmdale", "hawthorne", "downey", "inglewood", "paramount", "baldwin-park", "bellflower", "lynwood", "norwalk", "pico-rivera", "los-angeles"];
   const v = JSON.parse(fs.readFileSync(path.join(__dirname, "vercel.json"), "utf8"));
   const R = v.redirects || [];
-  /** First matching redirect for a path + query, the way Vercel evaluates them (in order, first match wins).
-   *  Supports the two source shapes used here: "/:name(a|b|c)" and the ?lang rules' regex sources. */
-  function resolve(p, query) {
+  /** Vercel's routing as @vercel/routing-utils compiles it (checked against v6.6.1, 9 Dec 2026):
+   *  1. trailingSlash: true runs FIRST. A path with no trailing slash (last segment without a dot) gets a 308 to path + "/".
+   *  2. Then the redirects, in order, first match wins. Sources match strictly: "/van-nuys" does NOT match "/van-nuys/".
+   *  An earlier version of this check stripped the slash before matching; it passed while every old URL 404'd live. */
+  function srcToRe(s) {
+    let out = "", i = 0;
+    while (i < s.length) {
+      if (s[i] === ":") {
+        const name = /^:(\w+)/.exec(s.slice(i))[1]; i += name.length + 1;
+        if (s[i] !== "(") throw new Error(`vercel.json: unsupported source syntax in ${s} (use :name(regex))`);
+        let depth = 0, j = i;
+        do { if (s[j] === "(") depth++; else if (s[j] === ")") depth--; j++; } while (depth && j < s.length);
+        out += `(?<${name}>${s.slice(i + 1, j - 1)})`; i = j;
+      } else if (/[*?+{}()]/.test(s[i])) throw new Error(`vercel.json: unsupported source syntax in ${s} (use :name(regex))`);
+      else { out += s[i].replace(/[.\\^$|[\]]/g, "\\$&"); i++; }
+    }
+    return new RegExp("^" + out + "$");
+  }
+  function hop(p, query) {
+    if (v.trailingSlash && /^\/((?:[^/]+\/)*[^/.]+)$/.test(p)) return { to: p + "/", status: 308 };
     for (const r of R) {
-      const src = r.source.replace(/:(\w+)\(([^)]+)\)/g, "(?<$1>$2)").replace(/:(\w+)\*/g, "(?<$1>.*)");
-      const m = p.replace(/\/$/, "").match(new RegExp("^" + src + "$"));
+      const m = p.match(srcToRe(r.source));
       if (!m) continue;
       if ((r.has || []).some(h => h.type !== "query" || query[h.key] !== h.value)) continue;
       let d = r.destination;
-      for (const [k, val] of Object.entries(m.groups || {})) d = d.replace(new RegExp(`:${k}\\*?`), val);
+      for (const [k, val] of Object.entries(m.groups || {})) d = d.replace(new RegExp(`:${k}\\b`), val);
       return { to: d, status: r.statusCode || (r.permanent ? 308 : 307) };
     }
     return null;
   }
+  /** Follow the whole chain. Returns the final path, the first hop's status and every hop, or null if nothing redirects. */
+  function resolve(p, query) {
+    const hops = []; let h;
+    while ((h = hop(p, query)) && hops.length < 5) { hops.push(h); p = h.to; }
+    return hops.length ? { to: p, status: hops[0].status, hops } : null;
+  }
+  const built = p => fs.existsSync(path.join(DIST, p, "index.html"));
+  ok(v.trailingSlash === true, "vercel.json: trailingSlash stays true (the redirect sources below assume it)");
+  for (const r of R) ok(r.source.endsWith("/") || /\/:path\(/.test(r.source), `vercel.json: ${r.source} must end in "/" (trailingSlash adds the slash before redirects run, so a source without one never matches)`);
   for (const slug of LEGACY) {
     ok(cities.some(c => c.slug === slug), `legacy slug ${slug} has a set B page`);
     for (const lang of ["en", "es"]) {
       const pre = lang === "es" ? "/es" : "";
       ok(!fs.existsSync(path.join(DIST, pre.slice(1), slug, "index.html")), `${pre}/${slug}/: set A page must not be built (it redirects)`);
-      for (const p of [`${pre}/${slug}/`, `${pre}/${slug}`]) {
-        const r = resolve(p, {});
-        ok(r && r.to === `${pre}/attorneys/${slug}/` && r.status === 301, `${p}: must 301 to ${pre}/attorneys/${slug}/ — got ${r ? r.status + " " + r.to : "none"}`);
-      }
+      const want = `${pre}/attorneys/${slug}/`, show = r => r ? r.hops.map(h => h.status + " " + h.to).join(" → ") : "no redirect";
+      const r = resolve(`${pre}/${slug}/`, {});
+      ok(r && r.to === want && r.hops.length === 1 && r.status === 301 && built(want), `${pre}/${slug}/: must be one 301 to ${want} — got ${show(r)}`);
+      const rn = resolve(`${pre}/${slug}`, {});
+      ok(rn && rn.to === want && rn.hops.map(h => h.status).join() === "308,301", `${pre}/${slug}: must 308 to the slash URL, then 301 to ${want} — got ${show(rn)}`);
       // ?lang= on an old URL goes straight to the right language, in one hop.
       const other = lang === "es" ? "en" : "es";
       const r2 = resolve(`${pre}/${slug}/`, { lang: other });
-      ok(r2 && r2.to === `${other === "es" ? "/es" : ""}/attorneys/${slug}/` && r2.status === 301, `${pre}/${slug}/?lang=${other}: one 301 to the other language`);
+      ok(r2 && r2.to === `${other === "es" ? "/es" : ""}/attorneys/${slug}/` && r2.hops.length === 1 && r2.status === 301, `${pre}/${slug}/?lang=${other}: one 301 to the other language`);
     }
+  }
+  // ?lang= on a current page switches language in one hop and lands on a built page.
+  for (const [p, q, want] of [["/es/reviews/", "en", "/reviews/"], ["/reviews/", "es", "/es/reviews/"], ["/es/attorneys/compton/", "en", "/attorneys/compton/"], ["/attorneys/compton/", "es", "/es/attorneys/compton/"], ["/es/", "en", "/"]]) {
+    const r = resolve(p, { lang: q });
+    ok(r && r.to === want && r.hops.length === 1 && built(want), `${p}?lang=${q}: one hop to ${want} — got ${r ? r.hops.map(h => h.status + " " + h.to).join(" → ") : "no redirect"}`);
   }
   for (const r of R) ok(!/[?]/.test(r.destination), `vercel.json: ${r.source} destination must not set its own query (Vercel then passes the visitor's gclid/UTM/kw through)`);
   // The only /attorneys/ URLs allowed to redirect are switched-off case pages, and they go to the Los Angeles lander.
   const offSlugs = CASES_OFF.map(k => k.slug);
-  ok(R.filter(r => /attorneys/.test(r.source)).every(r => offSlugs.some(s => r.source.endsWith(`/attorneys/${s}`))), "vercel.json: only switched-off case pages may redirect away from /attorneys/");
+  ok(R.filter(r => /attorneys/.test(r.source)).every(r => offSlugs.some(s => r.source.endsWith(`/attorneys/${s}/`))), "vercel.json: only switched-off case pages may redirect away from /attorneys/");
   for (const k of CASES_OFF) for (const pre of ["", "/es"]) {
     ok(!fs.existsSync(path.join(DIST, pre.slice(1), "attorneys", k.slug, "index.html")), `${pre}/attorneys/${k.slug}/: switched off, must not be built`);
     const r = resolve(`${pre}/attorneys/${k.slug}/`, {});
-    ok(r && r.to === `${pre}/attorneys/los-angeles/` && r.status === 301, `${pre}/attorneys/${k.slug}/: must 301 to ${pre}/attorneys/los-angeles/ — got ${r ? r.status + " " + r.to : "none"}`);
+    ok(r && r.to === `${pre}/attorneys/los-angeles/` && r.hops.length === 1 && r.status === 301, `${pre}/attorneys/${k.slug}/: must 301 to ${pre}/attorneys/los-angeles/ — got ${r ? r.status + " " + r.to : "none"}`);
   }
   ok(!fs.existsSync(path.join(__dirname, "src/template.html")), "src/template.html (set A) is retired");
 }
